@@ -37,18 +37,42 @@ html.night{color-scheme:dark;background:#101225}
 .night #drop{background:#292948}
 .night button[aria-pressed=true],.night #drop.over{background:#473db0;color:white}
 @media(max-width:540px){header{gap:6px}header button{padding:8px;font-size:14px}strong{font-size:18px}section,details{padding:14px}.pair{grid-template-columns:1fr}figure img{height:27vh}.row{gap:7px}.row button,.row a{padding:9px}.row div{flex:1;overflow-wrap:anywhere}footer{flex-wrap:wrap}}
+[hidden]{display:none!important}
+nav,.tools,.links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:16px auto}
+nav button{font-weight:650;font-size:15px;border-radius:24px;padding:9px 18px}
+nav button[aria-pressed=true],.night nav button[aria-pressed=true]{color:white;background:#5545df}
+#special{padding:14px;background:#8775f513;border-radius:14px;margin-top:16px}
+#special input{max-width:135px}#special label{display:inline-block;margin:6px}
+#sum:not(:empty){background:#1caf8617;padding:14px;border-radius:12px;white-space:pre-line}
+progress{width:100%;accent-color:#5545df}
+#pdfLink{display:block;text-align:center;margin:12px auto;background:#13775e;color:white}
+.row button{min-height:42px}.row a{font-weight:700}
+#stage{position:relative;overflow:hidden;margin:auto;background:#8882;touch-action:none;cursor:ew-resize}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#splitLine{position:absolute;inset:0 auto 0 50%;width:3px;background:white;box-shadow:0 0 6px #222}
+#splitLine:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#5545df;color:white;border-radius:50%;padding:5px 9px}
+#slide input{height:26px}.tools button,.links button{padding:7px 12px;font-size:14px}
+#info{max-width:min(620px,94%);text-align:left}#info p{white-space:pre-line}
+@media(max-width:550px){nav button{font-size:13px;padding:10px}h1{font-size:27px}#comparison{padding:12px}#compareTitle{font-size:14px}.row div{min-width:0;overflow-wrap:anywhere}.row span{word-break:break-all}button,input,select{font-size:16px}}
 </style></head><body>
 <header><strong>Pixel<b>Easy</b></strong><button id="theme" aria-label="다크 모드" title="다크 모드">☾</button><button id="lang">English</button></header>
-<main><h1><span data-t="사진 용량 줄이기|Compress photos">사진 용량 줄이기</span> <b data-t="한 번에 가볍게|in one batch">한 번에 가볍게</b></h1><p data-t="사진마다 원하는 용량에 맞춰 줄이고 ZIP으로 한 번에 받으세요.|Compress, resize and convert photos right on your device.">사진마다 원하는 용량에 맞춰 줄이고 ZIP으로 한 번에 받으세요.</p>
+<main><nav><button data-mode="img" data-t="이미지 변환|Images"></button><button data-mode="id" data-t="증명사진|ID photo"></button><button data-mode="pdf" data-t="사진 → PDF|Photo PDF"></button></nav><h1><span data-t="사진 용량 줄이기|Compress photos">사진 용량 줄이기</span> <b data-t="한 번에 가볍게|in one batch">한 번에 가볍게</b></h1><p data-t="사진마다 원하는 용량에 맞춰 줄이고 ZIP으로 한 번에 받으세요.|Compress, resize and convert photos right on your device.">사진마다 원하는 용량에 맞춰 줄이고 ZIP으로 한 번에 받으세요.</p>
 <section><div id="drop">
 <svg width="95" height="72" viewBox="0 0 95 72" aria-hidden="true"><rect x="12" y="10" width="60" height="49" rx="9" fill="#b0a7fb" transform="rotate(-13 42 35)"/><g transform="rotate(8 52 36)"><rect x="19" y="13" width="65" height="50" rx="9" fill="#5345df" stroke="white" stroke-width="3"/><circle cx="38" cy="29" r="6" fill="#ffdb87"/><path d="M27 54l15-14 9 7 12-17 14 24" fill="#baf5e6"/></g></svg>
 <input type=file multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif" id="files" style="display:none"><button class="primary" id="pick" data-t="＋ 이미지 선택|＋ Choose images">＋ 이미지 선택</button><small data-t="또는 여기에 끌어놓기 · JPG, PNG, WebP, HEIC*|or drop files here · JPG, PNG, WebP, HEIC*">또는 여기에 끌어놓기 · JPG, PNG, WebP, HEIC*</small></div>
 
-<div id="top" data-t="사진 한 장당 최대 용량|Size limit per photo">사진 한 장당 최대 용량</div>
+<div id="special" hidden>
+<div id="passport"><label><span data-t="사진 규격|Photo size"></span><select id="preset"><option>354 × 472</option><option>413 × 531</option><option>600 × 600</option><option data-t="직접 입력|Custom"></option></select></label>
+<label><span data-t="가로 px|Width px"></span><input type=number id="iw" required min=1 max=4096 value=354></label>
+<label><span data-t="세로 px|Height px"></span><input type=number id="ih" required min=1 max=4096 value=472></label>
+<label><span data-t="가로 위치|Horizontal"></span><input type=range id="posX" value=50></label><label><span data-t="세로 위치|Vertical"></span><input type=range id="posY" value=50></label>
+<small data-t="남는 방향의 위치를 조정한 뒤 변환해 확인하세요. 선택한 크기의 JPG를 만듭니다. 작은 사진은 확대됩니다. 얼굴 위치와 제출처 규격을 직접 확인하세요.|Adjust position along the excess dimension and convert to check the cropped JPG. Small photos are enlarged. Check face position and submission rules."></small></div>
+<div id="paper" data-t="목록 순서대로 한 장씩 A4에 맞춥니다. ↑ ↓로 순서를 바꾸세요. 투명 배경은 흰색이 됩니다.|One image per A4 page. Use ↑ ↓ to reorder. Transparency becomes white."></div></div>
+<div id="regular"><div id="top" data-t="사진 한 장당 최대 용량|Size limit per photo">사진 한 장당 최대 용량</div>
 <div class="flex"><button data-v="" data-t="제한 없음|No limit">제한 없음</button><button data-v="100">100 KB</button><button data-v="500">500 KB</button><button data-v="1000">1 MB</button><input id="cap" type="number" min="1" max="50000" aria-label="KB"> KB</div>
 <small id="tip" data-t="목표 용량을 정하면 필요에 따라 화질과 해상도를 낮춰요. 1 KB = 1,000바이트|A limit may reduce quality and dimensions. 1 KB = 1,000 bytes">목표 용량을 정하면 필요에 따라 화질과 해상도를 낮춰요. 1 KB = 1,000바이트</small>
 <div class="opts"><label><span data-t="저장 형식|Output format">저장 형식</span><select id="fmt"><option>WebP</option><option>JPG</option><option>PNG</option></select></label><label><span data-t="최대 가로 크기 (px)|Max width (px)">최대 가로 크기 (px)</span><input type="number" min="1" step="1" id="width"></label><label><span data-t="최대 화질|Max quality">최대 화질</span> <output id="pct"></output><input id="q" type="range" min="1" max="100" value="82"></label></div>
-<div class="flex"><label><span data-t="일괄 자르기|Center crop">일괄 자르기</span> <select id="crop"><option value="0" data-t="원본 비율|Original">원본 비율</option><option value="1">1 : 1</option><option value="0.75">3 : 4</option><option value="1.7777777777777777">16 : 9</option></select></label><small data-t="가운데 기준으로 잘라요. 회전은 사진별로 선택하세요.|Crop from center. Rotate individual photos below.">가운데 기준으로 잘라요. 회전은 사진별로 선택하세요.</small></div><div id="sum" role=status></div><div id="list"></div><button class="primary" id="go" disabled>이미지 변환하기</button><button id="zip" hidden></button><div role=status id="msg">시작되지 않으면 전체 코드를 확인해 주세요.</div></section>
+<div class="flex"><label><span data-t="일괄 자르기|Center crop">일괄 자르기</span> <select id="crop"><option value="0" data-t="원본 비율|Original">원본 비율</option><option value="1">1 : 1</option><option value="0.75">3 : 4</option><option value="1.7777777777777777">16 : 9</option></select></label><small data-t="가운데 기준으로 잘라요. 회전은 사진별로 선택하세요.|Crop from center. Rotate individual photos below.">가운데 기준으로 잘라요. 회전은 사진별로 선택하세요.</small></div></div><progress id="progress" hidden aria-label="Progress"></progress><div id="sum" role=status></div><div id="list"></div><button class="primary" id="go" disabled>이미지 변환하기</button><a id="pdfLink" hidden download="PixelEasy.pdf"></a><button id="zip" hidden></button><div role=status id="msg">시작되지 않으면 전체 코드를 확인해 주세요.</div></section>
 <!-- Reserved for a future labeled ad outside the converter. -->
 <details><summary data-t="처음이라면 이렇게 해보세요|How to compress photos">처음이라면 이렇게 해보세요</summary>
 <p data-t="① 사진을 선택하고 제출처의 파일 형식을 확인하세요. 예를 들어 JPG만 받는 곳에는 JPG를 선택하세요.|① Select photos and choose a format accepted by the recipient.">① 사진을 선택하고 제출처의 파일 형식을 확인하세요. 예를 들어 JPG만 받는 곳에는 JPG를 선택하세요.</p>
@@ -56,8 +80,10 @@ html.night{color-scheme:dark;background:#101225}
 <p data-t="③ 변환 후 전후 비교를 눌러 작은 글자나 얼굴이 선명한지 확인하세요. 흐리면 허용 범위 안에서 용량을 높여 다시 변환하세요.|③ Convert and compare the results. If text or faces look blurry, try a larger limit if allowed.">③ 변환 후 전후 비교를 눌러 작은 글자나 얼굴이 선명한지 확인하세요. 흐리면 허용 범위 안에서 용량을 높여 다시 변환하세요.</p></details>
 <details><summary data-t="어떤 형식을 고르면 좋을까요?|Which format should I choose?">어떤 형식을 고르면 좋을까요?</summary><p data-t="웹에 올릴 사진은 WebP 80~85%부터 시작하세요. JPG만 받는 사이트라면 JPG를 선택하세요. 투명한 배경은 JPG에서 흰색이 됩니다. 글자나 로고는 PNG가 좋지만 파일이 커질 수 있어요.|Try WebP at 80–85% for web photos. Choose JPG for compatibility. Transparent pixels become white in JPG. PNG keeps text and logos crisp but can be larger.">웹에 올릴 사진은 WebP 80~85%부터 시작하세요. JPG만 받는 사이트라면 JPG를 선택하세요. 투명한 배경은 JPG에서 흰색이 됩니다. 글자나 로고는 PNG가 좋지만 파일이 커질 수 있어요.</p><span data-t="가로 크기를 비우면 원본 크기를 유지해요. 작은 사진은 확대하지 않아요. 움직이는 이미지는 한 장으로 저장되며 촬영 정보는 사라질 수 있어요.|Leave width blank to keep dimensions. Smaller photos are never enlarged. Animations become a still image and metadata may be lost.">가로 크기를 비우면 원본 크기를 유지해요. 작은 사진은 확대하지 않아요. 움직이는 이미지는 한 장으로 저장되며 촬영 정보는 사라질 수 있어요.</span></details>
 <details><summary data-t="100KB 이하로 제출하려면? · HEIC 안내|How to stay under 100 KB · HEIC support">100KB 이하로 제출하려면? · HEIC 안내</summary><p data-t="사진을 선택한 뒤 100 KB와 JPG를 누르고 변환하세요. 제출처에서 픽셀 크기도 지정하면 결과의 가로×세로를 확인하세요. PNG는 화질을 유지하는 대신 크기가 더 작아질 수 있어요.|Choose 100 KB and JPG, convert, then check the output dimensions against your form requirements. PNG may require smaller dimensions.">사진을 선택한 뒤 100 KB와 JPG를 누르고 변환하세요. 제출처에서 픽셀 크기도 지정하면 결과의 가로×세로를 확인하세요. PNG는 화질을 유지하는 대신 크기가 더 작아질 수 있어요.</p><span data-t="* HEIC는 브라우저가 직접 열 수 있는 경우만 지원해요. 열리지 않으면 기기에서 JPG로 내보낸 뒤 선택하세요.|* HEIC requires native browser support. Otherwise export to JPEG on your device first.">* HEIC는 브라우저가 직접 열 수 있는 경우만 지원해요. 열리지 않으면 기기에서 JPG로 내보낸 뒤 선택하세요.</span></details>
-<details><summary data-t="개인정보와 사진 처리|Privacy and local processing">개인정보와 사진 처리</summary><p data-t="사진과 파일명은 이 브라우저에서만 처리합니다. 탭을 닫으면 작업 목록이 사라지며 다운로드한 파일은 기기에 남습니다. 방문 횟수와 페이지 조회수는 Cloudflare Web Analytics로 집계합니다. 웹사이트 접속 시 호스팅 업체인 Cloudflare가 IP 주소 등 접속 정보를 처리할 수 있습니다.|Images and names stay in this browser. Closing the tab clears the queue, not your downloads. Cloudflare Web Analytics measures visits and page views. Cloudflare may process connection data such as IP addresses when serving this page.">사진과 파일명은 이 브라우저에서만 처리합니다. 탭을 닫으면 작업 목록이 사라지며 다운로드한 파일은 기기에 남습니다. 방문 횟수와 페이지 조회수는 Cloudflare Web Analytics로 집계합니다. 웹사이트 접속 시 호스팅 업체인 Cloudflare가 IP 주소 등 접속 정보를 처리할 수 있습니다.</p></details><footer>© PixelEasy <span data-t="이미지는 서버에 전송되지 않아요|Photos stay on your device">이미지는 서버에 전송되지 않아요</span></footer></main>
+<details><summary data-t="개인정보와 사진 처리|Privacy and local processing">개인정보와 사진 처리</summary><p data-t="사진과 파일명은 이 브라우저에서만 처리합니다. 탭을 닫으면 작업 목록이 사라지며 다운로드한 파일은 기기에 남습니다. 방문 횟수와 페이지 조회수는 Cloudflare Web Analytics로 집계합니다. 웹사이트 접속 시 호스팅 업체인 Cloudflare가 IP 주소 등 접속 정보를 처리할 수 있습니다.|Images and names stay in this browser. Closing the tab clears the queue, not your downloads. Cloudflare Web Analytics measures visits and page views. Cloudflare may process connection data such as IP addresses when serving this page.">사진과 파일명은 이 브라우저에서만 처리합니다. 탭을 닫으면 작업 목록이 사라지며 다운로드한 파일은 기기에 남습니다. 방문 횟수와 페이지 조회수는 Cloudflare Web Analytics로 집계합니다. 웹사이트 접속 시 호스팅 업체인 Cloudflare가 IP 주소 등 접속 정보를 처리할 수 있습니다.</p></details><div class="links"><button data-page="0" data-t="사이트 소개|About"></button><button data-page="1" data-t="개인정보처리방침|Privacy"></button><button data-page="2" data-t="이용약관|Terms"></button></div><dialog id="info" aria-labelledby="topic"><h2 id="topic"></h2><p id="copy"></p><form method="dialog"><button data-t="닫기|Close"></button></form></dialog><footer>© PixelEasy <span data-t="이미지는 서버에 전송되지 않아요|Photos stay on your device">이미지는 서버에 전송되지 않아요</span></footer></main>
 <dialog id="comparison" aria-labelledby="compareTitle"><h2 id="compareTitle"></h2>
+<div class="tools"><button id="view" data-t="슬라이드 비교|Slider"></button><button id="zoom" aria-label="Zoom">1×</button></div>
+<div id="slide" hidden><div id="stage"><img alt="Before"><img alt="After"><i id="splitLine"></i></div><input type=range id="split" aria-label="Before / After" value=50><small data-t="왼쪽은 원본, 오른쪽은 변환 후입니다. 경계선을 움직여 보세요.|Original on left, result on right. Drag to compare."></small></div>
 <div class="pair"><figure><figcaption></figcaption><img alt=""></figure><figure><figcaption></figcaption><img alt=""></figure></div>
 <button class="primary" id="closeCompare" data-t="닫기|Close">닫기</button></dialog>
 <noscript>이미지 변환을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
@@ -127,6 +153,93 @@ $("theme").onclick=()=>{
 };
 $("closeCompare").onclick=()=>$("comparison").close();
 $("comparison").onclose=()=>$("comparison").querySelectorAll("img").forEach(x=>x.removeAttribute("src"));
+let mode="img";
+function clearPdf(){
+ const a=$("pdfLink");if(a.hasAttribute("href"))URL.revokeObjectURL(a.href);
+ a.removeAttribute("href");a.hidden=true;
+}
+function resetAll(){clearPdf();items.forEach(clearResult);$("msg").textContent="";render()}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
+ if(!busy&&mode!==b.dataset.mode){mode=b.dataset.mode;resetAll()}
+});
+$("preset").onchange=()=>{
+ const dim=$("preset").value.split(" × ");
+ if(dim.length===2){$("iw").value=dim[0];$("ih").value=dim[1]}else $("iw").focus();
+ resetAll()
+};
+for(const id of ["iw","ih"])$(id).oninput=()=>{$("preset").selectedIndex=3;resetAll()};
+for(const k of ["posX","posY"])$(k).oninput=resetAll;
+function updateMode(ok){
+ const pdf=mode==="pdf",id=mode==="id",a=$("pdfLink");
+ document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=busy;b.setAttribute("aria-pressed",b.dataset.mode===mode)});
+ for(const k of ["preset","iw","ih","posX","posY"])$(k).disabled=busy;
+ $("regular").hidden=!( $("special").hidden=mode==="img");
+ $("passport").hidden=!id;$("paper").hidden=!pdf;
+ if(pdf||id){
+ document.querySelector("h1 span").textContent=pdf?tr("여러 사진을|Combine photos"):tr("증명사진|ID photo");
+ document.querySelector("h1 b").textContent=pdf?tr("하나의 PDF로|into a PDF"):tr("크기 맞추기|resizer");
+ document.querySelector("main>p").textContent=pdf?tr("사진 순서를 정하고 A4 문서로 저장하세요.|Arrange your images and save an A4 document."):tr("원하는 가로와 세로 크기를 픽셀로 지정하세요.|Set the exact width and height in pixels.");
+ if(!busy)$("go").textContent=pdf?tr("PDF 만들기|Create PDF"):tr("증명사진 만들기|Create ID photos");
+ }
+ if(pdf)$("zip").hidden=true;
+ a.hidden=!pdf||!a.hasAttribute("href")||busy;
+ a.textContent=tr("PDF 저장|Save PDF")+" · "+items.length+tr("쪽| pages");
+ const errors=items.filter(i=>i.err).length;
+ if(busy)$("sum").textContent=tr("변환 중… |Converting… ")+"0 / "+items.length;
+ else if(errors)$("sum").textContent=tr("변환 실패 |Failed ")+errors+tr("장 · 실패한 사진을 삭제하거나 바꿔 주세요.| · Remove or replace failed files.");
+ else if(pdf)$("sum").textContent=a.hidden?"":tr("✓ PDF 완성! 아래에서 저장하세요.|✓ PDF ready to save.");
+ else if(ok.length&&ok.length===items.length){
+ $("sum").textContent=tr("✓ 변환 완료! 저장 버튼으로 내려받으세요.|✓ Conversion complete! Choose Save to download.")+"\n"+$("sum").textContent;
+ $("go").textContent=tr("다시 변환하기|Convert again")
+ }
+}
+function makePdf(){
+ const parts=[],offset=[0];let length=0;
+ function push(v){parts.push(v);length+=typeof v==="string"?v.length:v.size}
+ function obj(n,v){offset[n]=length;push(n+" 0 obj\n"+v+"\nendobj\n")}
+ push("%PDF-1.4\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Count "+items.length+" /Kids ["+items.map((_,j)=>(3+j*3)+" 0 R").join(" ")+"] >>");
+ items.forEach(({w,h,blob},j)=>{
+ const n=3+j*3,r=Math.min(555/w,802/h),x=w*r,y=h*r;
+ const ops="q "+[x,0,0,y,(595-x)/2,(842-y)/2].map(k=>k.toFixed(3)).join(" ")+" cm /I Do Q\n";
+ obj(n,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I "+(n+1)+" 0 R >> >> /Contents "+(n+2)+" 0 R >>");
+ offset[n+1]=length;push((n+1)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+blob.size+" >>\nstream\n");push(blob);push("\nendstream\nendobj\n");
+ obj(n+2,"<< /Length "+ops.length+" >>\nstream\n"+ops+"endstream")
+ });
+ const start=length;
+ push("xref\n0 "+offset.length+"\n0000000000 65535 f \n"+offset.slice(1).map(x=>String(x).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offset.length+" /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"})
+}
+function setupSlider(i){
+ const pair=document.querySelector(".pair"),stage=$("stage"),[orig,result]=stage.querySelectorAll("img"),split=$("split");
+ let zoom=1;
+ pair.hidden=false;$("slide").hidden=true;$("zoom").textContent="1×";split.value=50;
+ orig.src=i.src;result.src=i.url;
+ function paint(){
+ const scale=Math.min((innerWidth*.92-42)/i.w,innerHeight*.48/i.h),w=i.w*scale,h=i.h*scale;
+ stage.style.width=w+"px";stage.style.height=h+"px";
+ const r=Math.max(w/i.sw,h/i.sh)*zoom;
+ orig.style.width=orig.naturalWidth*r+"px";orig.style.height=orig.naturalHeight*r+"px";
+ orig.style.left=(w/2+i.dx*r)+"px";orig.style.top=(h/2+i.dy*r)+"px";orig.style.transform="translate(-50%,-50%) rotate("+i.turn*90+"deg)";
+ result.style.transform="scale("+zoom+")";
+ result.style.clipPath="inset(0 0 0 "+(50+(split.value-50)/zoom)+"%)";
+ $("splitLine").style.left=split.value+"%";
+ pair.querySelectorAll("img").forEach(x=>{x.parentNode.style.overflow="hidden";x.style.transform="scale("+zoom+")";x.previousElementSibling.style.cssText="position:relative;z-index:1;background:inherit";x.style.clipPath="inset("+((1-1/zoom)*50)+"%)"})
+ }
+ orig.onload=paint;split.oninput=paint;
+ $("view").onclick=()=>{pair.hidden=!pair.hidden;$("slide").hidden=!pair.hidden;$("view").textContent=pair.hidden?tr("나란히 보기|Side by side"):tr("슬라이드 비교|Slider");paint()};
+ $("zoom").onclick=()=>{zoom=zoom===4?1:zoom*2;$("zoom").textContent=zoom+"×";paint()};
+ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);stage.onpointermove(e)};
+ stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId)){split.value=100*(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth;paint()}};
+ paint()
+}
+const texts=[
+ "PixelEasy 3.1은 사진 크기와 용량을 조절하고 여러 사진을 PDF로 묶는 브라우저 도구입니다. 사진을 고르고 원하는 메뉴에서 변환한 뒤 결과를 기기에 저장하세요.|PixelEasy 3.1 resizes, compresses and combines photos into PDFs in your browser. Choose your photos, convert and save locally.",
+ "사진과 파일명은 기기에서 처리하며 변환을 위해 서버에 올리지 않습니다. 탭을 닫으면 작업 목록이 사라지며 저장한 파일은 기기에 남습니다.\n\n테마 선택은 브라우저에 저장하며 사이트 데이터 삭제로 지울 수 있습니다. Cloudflare는 사이트 제공을 위해 IP 주소 등 접속 정보를 처리할 수 있습니다. Cloudflare Web Analytics로 방문 횟수와 페이지 성능을 집계합니다.|Photos and filenames are processed locally. Closing the tab clears the list. Downloads remain on your device. Clear site data to remove your theme preference. Cloudflare may process IP addresses to serve the site. Cloudflare Web Analytics measures visits and page performance.",
+ "처리할 권한이 있는 사진만 사용하세요. 변환 과정에서 화질, 투명도, 메타데이터가 달라질 수 있습니다. 원본을 보관하고 저장 결과를 확인하세요. 증명사진은 중앙 자르기와 크기 조절을 제공하며 기관별 접수 여부를 보장하지 않습니다.|Use images you have permission to process. Keep originals and review output as quality, transparency and metadata may change. ID photo resizing does not guarantee acceptance."
+];
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{$("topic").textContent=b.textContent;$("copy").textContent=tr(texts[b.dataset.page]);$("info").showModal()});
+
 function render() {
   themeLabel();
   document.documentElement.lang = en ? "en" : "ko";
@@ -159,6 +272,7 @@ function render() {
     : ok.length
       ? size(before) + " → " + size(after) + " · " + delta(before, after)
       : "";
+  updateMode(ok);
   $("list").replaceChildren();
   for (const i of items) {
     let r = document.createElement("div");
@@ -192,7 +306,15 @@ function render() {
       items.splice(items.indexOf(i), 1);
       render();
     };
-    if (i.url) {
+    if(mode==="pdf"){
+      for(const d of [-1,1]){
+        const move=document.createElement("button"),n=items.indexOf(i);
+        move.textContent=d<0?"↑":"↓"; move.disabled=busy||!items[n+d];
+        move.onclick=()=>{[items[n],items[n+d]]=[items[n+d],items[n]];resetAll()};
+        r.insertBefore(move,b)
+      }
+    }
+    if (i.url && mode!=="pdf") {
       let a = document.createElement("a");
       const compare=document.createElement("button");
       compare.textContent=tr("전후 비교|Compare");
@@ -206,7 +328,7 @@ function render() {
           fig.lastElementChild.alt=label;
           fig.lastElementChild.src=n?i.url:i.src;
         });
-        dialog.showModal();
+        setupSlider(i);dialog.showModal();
       };
       r.insertBefore(compare,b);
       a.href = i.url;
@@ -218,6 +340,7 @@ function render() {
   }
 }
 function clearResult(i) {
+  clearPdf();
   if (i.url) URL.revokeObjectURL(i.url);
   i.url = null;
   i.blob = null;
@@ -231,7 +354,7 @@ $("lang").onclick = () => {
 $("pick").onclick = () => $("files").click();
 function add(fs) {
   if (busy) return;
-  let skipped = 0;
+  clearPdf();let skipped = 0;
   for (let f of fs) {
     if (
       !["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"].includes(
@@ -269,14 +392,17 @@ for (let id of ["fmt", "width", "q", "cap", "crop"])
     render();
   };
 $("go").onclick = async () => {
-  if (!$("cap").reportValidity() || !$("width").reportValidity()) return;
-  let ext = $("fmt").value.toLowerCase(),
+  if (mode==="img" && (!$("cap").reportValidity() || !$("width").reportValidity())) return;
+  if(mode==="id"&&(!$("iw").reportValidity()||!$("ih").reportValidity()))return;
+  clearPdf();$("msg").textContent="";
+  let ext = mode==="img"?$("fmt").value.toLowerCase():"jpg",
     mime = "image/" + (ext === "jpg" ? "jpeg" : ext);
   function lock(v) {
     busy = v;
     for (let id of ["pick", "fmt", "width", "q", "cap", "crop", "lang"]) $(id).disabled = v;
     render();
   }
+  const bar=$("progress");bar.max=items.length;bar.value=0;bar.hidden=false;
   lock(true);
   for (let i of items) {
     clearResult(i);
@@ -288,15 +414,15 @@ $("go").onclick = async () => {
       const flip = i.turn % 2,
         W = flip ? img.naturalHeight : img.naturalWidth,
         H = flip ? img.naturalWidth : img.naturalHeight,
-        R = +$("crop").value || W / H;
+        R = mode==="id"?$("iw").value/$("ih").value:mode==="pdf"?W/H:+$("crop").value || W / H;
       const sw = Math.min(W, H * R),
         sh = Math.min(H, W / R),
-        limit = +$("cap").value * 1000 || Infinity;
-      let w = Math.max(1, Math.min(Math.round(sw), +$("width").value || Infinity)),
+        limit = mode!=="img"?Infinity:+$("cap").value * 1000 || Infinity;
+      let w = mode==="id"?+$("iw").value:mode==="pdf"?Math.max(1,Math.round(sw*Math.min(1,2400/Math.max(sw,sh)))):Math.max(1, Math.min(Math.round(sw), +$("width").value || Infinity)),
         blob;
       for (;;) {
         c.width = w;
-        c.height = Math.max(1, Math.round((w * sh) / sw));
+        c.height = mode==="id"?+$("ih").value:Math.max(1, Math.round((w * sh) / sw));
         let g = c.getContext("2d");
         if (ext === "jpg") {
           g.fillStyle = "white";
@@ -305,6 +431,9 @@ $("go").onclick = async () => {
         g.imageSmoothingQuality = "high";
         g.translate(w / 2, c.height / 2);
         g.scale(w / sw, c.height / sh);
+        i.dx=mode==="id"?(W-sw)*(.5-$("posX").value/100):0;
+        i.dy=mode==="id"?(H-sh)*(.5-$("posY").value/100):0;
+        g.translate(i.dx,i.dy);
         g.rotate((i.turn * Math.PI) / 2);
         g.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
         async function encode(q) {
@@ -312,7 +441,7 @@ $("go").onclick = async () => {
           if (!b || b.type !== mime) throw Error();
           return b;
         }
-        let hi = $("q").value / 100,
+        let hi = mode!=="img"?0.92:$("q").value / 100,
           lo = Math.min(0.45, hi);
         blob = await encode(hi);
         if (blob.size <= limit) break;
@@ -336,7 +465,7 @@ $("go").onclick = async () => {
           Math.floor(w * Math.min(0.88, 0.94 * Math.sqrt(limit / blob.size))),
         );
       }
-      i.blob = blob;
+      i.w=w;i.h=c.height;i.sw=sw;i.sh=sh;i.blob = blob;
       i.bytes = blob.size;
       i.dim = c.width + "×" + c.height;
       i.name = i.f.name.replace(/\.[^.]+$/, "") + "-PixelEasy." + ext;
@@ -346,10 +475,13 @@ $("go").onclick = async () => {
     } finally {
       c.width = 0;
       img.src = "";
-      $("sum").textContent = items.indexOf(i) + 1 + " / " + items.length;
+      bar.value++;$("sum").textContent = items.indexOf(i) + 1 + " / " + items.length;
     }
   }
-  lock(false);
+  if(mode==="pdf"&&items.every(i=>i.blob)){
+    try{$("pdfLink").href=URL.createObjectURL(makePdf())}catch{$("msg").textContent=tr("PDF 생성 실패|PDF creation failed")}
+  }
+  bar.hidden=true;lock(false);
 };
 function delta(a, b) {
   return (b > a ? "+" : "") + (((b - a) * 100) / a).toFixed(1) + "%";
@@ -389,4 +521,4 @@ render();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b009c7005a874ef1a81aca4c22c523a7"}'></script>
 </body></html>
-<!-- PixelEasy 3.0 END -->
+<!-- PixelEasy 3.1 END -->
