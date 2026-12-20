@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelEasy - 무료 이미지 변환 및 압축</title>
+<meta name="description" content="무료 이미지 압축, JPG PNG WebP 변환 및 사진 크기 조절">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7ff;color:#202644;
+font-family:Arial,sans-serif;text-align:center}
+header{padding:24px;font-size:27px;font-weight:bold;
+background:white;text-align:left}
+span{color:#6355ed}
+main{max-width:800px;margin:55px auto;padding:20px}
+h1{font-size:36px}
+p{color:#69718a;line-height:1.7}
+.card{background:white;padding:28px;border-radius:22px;
+box-shadow:0 8px 30px #263a7510}
+.drop{border:2px dashed #a49afb;border-radius:16px;
+padding:45px 15px;background:#f8f7ff}
+button,a{background:#6355ed;color:white;
+border:0;border-radius:10px;padding:15px 24px;
+font-size:16px;cursor:pointer;text-decoration:none;
+display:inline-block}
+button:hover,a:hover{background:#493bd2}
+.settings{display:grid;grid-template-columns:repeat(3,1fr);
+gap:16px;margin:25px 0;text-align:left}
+input,select{width:100%;padding:12px;border:1px solid #ddd;
+border-radius:8px;margin-top:8px}
+input[type=range]{accent-color:#6355ed}
+#result div{padding:18px 0;border-bottom:1px solid #eee;
+overflow-wrap:anywhere}
+#result img{max-width:140px;max-height:120px;
+display:block;margin:10px auto;border-radius:10px}
+footer{padding:30px;color:#81899e;font-size:14px}
+#language{float:right;padding:8px 12px;font-size:14px}
+@media(max-width:600px){
+.settings{grid-template-columns:1fr}
+h1{font-size:26px}
+main{margin:15px auto}
+.card{padding:15px}
+}
+</style>
+</head>
+<body>
+<header>Pixel<span>Easy</span>
+<button id="language" onclick="changeLanguage()">English</button>
+</header>
+<main>
+<h1 id="title">이미지 변환, 간편하게</h1>
+<p id="subtitle">무료 이미지 압축 · 변환 · 크기 조절</p>
+<div class="card">
+<div class="drop" id="drop">
+<input type="file" id="files" multiple
+accept="image/jpeg,image/png,image/webp" hidden>
+<button id="choose" onclick="document.getElementById('files').click()">
+＋ 이미지 선택
+</button>
+<p id="hint">사진을 여기에 끌어놓으세요</p>
+<small>JPG · PNG · WEBP</small>
+</div>
+<p id="count"></p>
+<div class="settings">
+<label><span id="formatLabel">변환 형식</span>
+<select id="format">
+<option value="webp">WebP</option>
+<option value="jpeg">JPG</option>
+<option value="png">PNG</option>
+</select></label>
+<label><span id="qualityLabel">화질</span>
+<output id="percent">80%</output>
+<input type="range" id="quality" min="1" max="100"
+value="80" oninput="document.getElementById('percent').textContent=this.value+'%'">
+</label>
+<label><span id="widthLabel">최대 가로 크기 (px)</span>
+<input type="number" id="width" min="1" placeholder="원본 유지">
+</label>
+</div>
+<button id="convert" style="width:100%" onclick="convertImages()">
+이미지 변환하기
+</button>
+<div id="result"></div>
+</div>
+<p id="privacy">모든 이미지는 브라우저에서 처리되며 서버에 전송되지 않습니다.</p>
+</main>
+<footer>© PixelEasy</footer>
+<script>
+const el=id=>document.getElementById(id);
+let selected=[],english=false,urls=[];
+function updateCount(){
+el('count').textContent=selected.length?
+selected.length+(english?' images selected':'개 이미지 선택됨'):'';
+}
+function changeLanguage(){
+english=!english;
+const texts={
+language:['English','한국어'],
+title:['이미지 변환, 간편하게','Easy Image Converter'],
+subtitle:['무료 이미지 압축 · 변환 · 크기 조절',
+'Free image compression, conversion and resizing'],
+choose:['＋ 이미지 선택','＋ Select Images'],
+hint:['사진을 여기에 끌어놓으세요','Drag and drop images here'],
+formatLabel:['변환 형식','Format'],
+qualityLabel:['화질','Quality'],
+widthLabel:['최대 가로 크기 (px)','Max width (px)'],
+convert:['이미지 변환하기','Convert Images'],
+privacy:['모든 이미지는 브라우저에서 처리되며 서버에 전송되지 않습니다.',
+'Images are processed locally in your browser.']
+};
+for(const id in texts)el(id).textContent=texts[id][+english];
+el('width').placeholder=english?'Original':'원본 유지';
+document.documentElement.lang=english?'en':'ko';
+updateCount();
+}
+function clearResults(){
+urls.forEach(u=>URL.revokeObjectURL(u));
+urls=[];
+el('result').replaceChildren();
+}
+function selectFiles(files){
+if(el('convert').disabled)return;
+selected=Array.from(files).filter(f=>
+['image/jpeg','image/png','image/webp'].includes(f.type));
+clearResults();
+updateCount();
+}
+el('files').onchange=e=>selectFiles(e.target.files);
+el('drop').ondragover=e=>e.preventDefault();
+el('drop').ondrop=e=>{
+e.preventDefault();
+selectFiles(e.dataTransfer.files);
+};
+el('format').onchange=()=>{
+el('quality').disabled=el('format').value==='png';
+el('percent').hidden=el('quality').disabled;
+};
+async function convertImages(){
+if(!selected.length){
+alert(english?'Select images first.':'이미지를 먼저 선택해 주세요.');
+return;
+}
+if(!el('width').reportValidity())return;
+clearResults();
+const format=el('format').value;
+const quality=Number(el('quality').value)/100;
+const width=Number(el('width').value);
+el('convert').disabled=true;
+el('convert').textContent=english?'Converting...':'변환 중...';
+for(const file of selected){
+const row=document.createElement('div');
+const source=URL.createObjectURL(file);
+try{
+const img=new Image();
+img.src=source;
+await img.decode();
+const canvas=document.createElement('canvas');
+canvas.width=Math.min(width||img.naturalWidth,img.naturalWidth);
+canvas.height=Math.max(1,Math.round(
+img.naturalHeight*canvas.width/img.naturalWidth));
+const ctx=canvas.getContext('2d');
+if(format==='jpeg'){
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+ctx.imageSmoothingQuality='high';
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+const blob=await new Promise(resolve=>
+canvas.toBlob(resolve,'image/'+format,quality));
+if(!blob||blob.type!=='image/'+format)throw Error();
+const url=URL.createObjectURL(blob);
+urls.push(url);
+const preview=new Image();
+preview.src=url;
+const info=document.createElement('p');
+info.textContent=file.name+' | '+
+(file.size/1024).toFixed(1)+' KB → '+
+(blob.size/1024).toFixed(1)+' KB';
+const link=document.createElement('a');
+link.href=url;
+link.download=file.name.replace(/\.[^.]+$/,'')+
+'-PixelEasy.'+(format==='jpeg'?'jpg':format);
+link.textContent=english?'Download':'다운로드';
+row.append(preview,info,link);
+canvas.width=0;
+}catch{
+row.textContent=file.name+(english?
+' - Conversion failed':' - 변환 실패');
+}finally{
+URL.revokeObjectURL(source);
+}
+el('result').append(row);
+}
+el('convert').disabled=false;
+el('convert').textContent=english?'Convert Images':'이미지 변환하기';
+}
+if(!navigator.language.startsWith('ko'))changeLanguage();
+</script>
+</body>
+</html>
