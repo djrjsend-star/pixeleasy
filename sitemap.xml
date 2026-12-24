@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://pixeleasy.pages.dev/</loc>
-  </url>
+  <url><loc>https://pixeleasy.pages.dev/</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/compress-100kb</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/compress-100kb-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/compress-500kb</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/compress-500kb-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/webp-to-jpg</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/webp-to-jpg-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/jpg-to-png</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/jpg-to-png-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/crop-image</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/crop-image-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/id-photo</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/id-photo-en</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/photo-to-pdf</loc></url>
+  <url><loc>https://pixeleasy.pages.dev/photo-to-pdf-en</loc></url>
 </urlset>
