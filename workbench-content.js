@@ -75,6 +75,10 @@
       set(document.querySelector('h1 b'),page.accent);
       set(document.querySelector('main>p'),page.desc);
       document.title=page.title;
+      const guideMap={"index":{"slug":"guide-formats","ko":"이미지 형식 선택: JPG·PNG·WebP 실험 비교","en":"Choosing JPG, PNG or WebP"},"compress-100kb":{"slug":"guide-size-limits","ko":"100KB·500KB·1MB 압축: 크기와 화질 선택법","en":"Compressing to 100 KB, 500 KB or 1 MB"},"compress-500kb":{"slug":"guide-size-limits","ko":"100KB·500KB·1MB 압축: 크기와 화질 선택법","en":"Compressing to 100 KB, 500 KB or 1 MB"},"crop-image":{"slug":"guide-aspect-ratio","ko":"사진 비율 자르기와 픽셀 조절의 차이","en":"Aspect ratio cropping versus resizing"},"id-photo":{"slug":"guide-submission-checklist","ko":"사진 업로드 실패: 형식·픽셀·용량 검사","en":"Troubleshoot rejected photo uploads"},"photo-to-pdf":{"slug":"guide-pdf-order","ko":"여러 서류 사진을 PDF로 묶을 때 확인할 것","en":"Combine document photos into an ordered PDF"},"webp-to-jpg":{"slug":"guide-transparency","ko":"투명 PNG·WebP를 JPG로 바꾸면 생기는 변화","en":"What happens to transparency when converting to JPG"},"jpg-to-png":{"slug":"guide-formats","ko":"이미지 형식 선택: JPG·PNG·WebP 실험 비교","en":"Choosing JPG, PNG or WebP"}};
+      document.querySelectorAll('footer [data-pe-route]').forEach(a=>{a.href='/'+a.dataset.peRoute+(en?'-en':'');});
+      const guide=document.querySelector('#context-guide a'), target=guideMap[key];
+      if(guide&&target){guide.href='/'+target.slug+(en?'-en':'');guide.textContent=en?target.en:target.ko;}
       const stamp=key+':'+en;
       if(stamp===last)return;
       last=stamp;
