@@ -1,0 +1,42 @@
+.lab-controls{display:grid;gap:16px}
+.lab-controls label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:.9rem;min-width:0}
+.lab-controls input:not([type=range]),.lab-controls select,.lab-controls button,.lab-actions button,.lab-download{font:inherit;max-width:100%;min-width:0;border:1px solid #d9dbea;border-radius:9px;padding:8px 12px;background:white;color:inherit}
+.lab-controls button,.lab-actions button,.lab-download{cursor:pointer;font-size:.875rem;font-weight:650}
+.lab-controls button:disabled{opacity:.55;cursor:not-allowed}
+.lab-controls .lab-main-button{background:#5545df;color:white;border:1px solid #5545df;padding:12px;font-size:1rem}
+.lab-controls input:focus-visible,.lab-controls button:focus-visible,.lab-actions button:focus-visible,.lab-download:focus-visible{outline:3px solid #8b79ff;outline-offset:2px}
+.lab-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lab-samples button{padding:6px;text-align:left;overflow:hidden;display:grid;gap:6px;line-height:1.4}
+.lab-samples img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px}
+.lab-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab-settings input[type=range],#lab-split{width:100%;accent-color:#5545df}
+.lab-status{font-weight:650;margin:0;overflow-wrap:anywhere}
+.lab-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lab-result{min-width:0;border:1px solid #d9dbea;border-radius:12px;padding:14px;background:#fbfbff;display:grid;gap:6px}
+.lab-result h3,.lab-result p{margin:0}
+.lab-result p{font-size:.85rem;overflow-wrap:anywhere}
+.lab-bytes{font-size:1rem;overflow-wrap:anywhere}
+.lab-actions{display:flex;flex-wrap:wrap;gap:6px}
+.lab-actions button[aria-pressed=true]{background:#eeeaff;color:#3323b7;border-color:#7768ea}
+.lab-download{text-decoration:none}
+#lab-preview{margin-top:20px}
+#lab-compare-view{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;max-width:100%;background:#eeeef6;--split:50%;--zoom:1}
+#lab-compare-view img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;transform:scale(var(--zoom));transform-origin:center}
+.lab-overlay{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split));overflow:hidden}
+.lab-divider{position:absolute;left:var(--split);top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px #222;pointer-events:none}
+.lab-compare-labels{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.9rem;margin:8px 0}
+.lab-preview-controls{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:8px;align-items:center}
+.lab-preview-controls label{display:flex;flex-direction:column;gap:5px;font-size:.9rem;font-weight:650}
+.lab-preview-controls select{padding:7px;font:inherit;border:1px solid #ddd;border-radius:8px;color:inherit;background:white}
+.lab-muted{font-size:.875rem;color:#555e76}
+.lab-table-wrap{overflow-x:auto;max-width:100%}
+.lab-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem;min-width:440px}
+.lab-table th,.lab-table td{padding:8px;text-align:right;border-bottom:1px solid #e2e4f0;white-space:nowrap}
+.lab-table th:first-child,.lab-table td:first-child{text-align:left}
+.lab-data-sample{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lab-data-sample img{width:110px;max-width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}
+.lab-data-sample h3{margin:0}
+.night .lab-result,.night .lab-controls input:not([type=range]),.night .lab-controls select,.night .lab-controls button:not(.lab-main-button),.night .lab-actions button,.night .lab-preview-controls select,.night .lab-download{background:#292d45;color:#f5f4ff;border-color:#57607d}
+.night .lab-muted{color:#c3c9dc}.night .lab-table td,.night .lab-table th{border-color:#525976}
+[hidden]{display:none!important}
+@media(max-width:600px){.lab-results{grid-template-columns:1fr}.lab-samples{gap:6px}.lab-samples button{font-size:.75rem}.lab-settings{grid-template-columns:1fr}}

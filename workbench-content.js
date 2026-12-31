@@ -25,6 +25,10 @@
       checkerPanel.addEventListener('toggle',()=>{if(checkerPanel.open)loadChecker();});
     }
     checkerLabel.textContent=en?'Check photo submission requirements':'사진 제출 규격 검사';
+    const labLink=document.querySelector('#lab-tool-link');
+    if(labLink){labLink.href=en?'/compression-lab-en':'/compression-lab';labLink.textContent=en?'Image compression lab':'이미지 압축 실험실';}
+    else{const grid=document.querySelector('.tool-grid');if(grid){const a=document.createElement('a');a.id='lab-tool-link';a.className='tool-link';a.href=en?'/compression-lab-en':'/compression-lab';a.textContent=en?'Image compression lab':'이미지 압축 실험실';grid.append(a);}}
+
     checkerApp?.sync(mode,en);
     const link=document.querySelector('#checker-tool-link');
     if(link){link.href=en?'/photo-checker-en':'/photo-checker';link.textContent=en?'Photo submission checker':'사진 제출 규격 검사';}

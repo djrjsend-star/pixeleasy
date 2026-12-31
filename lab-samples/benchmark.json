@@ -1,0 +1,155 @@
+{
+  "pillow": "13.0.0",
+  "webp": "1.6.0",
+  "jpeg": "6.2",
+  "size": [
+    640,
+    480
+  ],
+  "samples": [
+    {
+      "id": "gradient",
+      "sourceBytes": 17471,
+      "rows": [
+        {
+          "format": "JPG",
+          "quality": 60,
+          "bytes": 9319,
+          "psnr": 38.89
+        },
+        {
+          "format": "JPG",
+          "quality": 82,
+          "bytes": 14754,
+          "psnr": 41.23
+        },
+        {
+          "format": "JPG",
+          "quality": 95,
+          "bytes": 31091,
+          "psnr": 43.48
+        },
+        {
+          "format": "WebP",
+          "quality": 60,
+          "bytes": 4044,
+          "psnr": 41.03
+        },
+        {
+          "format": "WebP",
+          "quality": 82,
+          "bytes": 5744,
+          "psnr": 42.54
+        },
+        {
+          "format": "WebP",
+          "quality": 95,
+          "bytes": 13152,
+          "psnr": 43.48
+        },
+        {
+          "format": "PNG",
+          "quality": null,
+          "bytes": 17471,
+          "psnr": null
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "sourceBytes": 34517,
+      "rows": [
+        {
+          "format": "JPG",
+          "quality": 60,
+          "bytes": 33596,
+          "psnr": 34.06
+        },
+        {
+          "format": "JPG",
+          "quality": 82,
+          "bytes": 43340,
+          "psnr": 38.95
+        },
+        {
+          "format": "JPG",
+          "quality": 95,
+          "bytes": 65345,
+          "psnr": 43.79
+        },
+        {
+          "format": "WebP",
+          "quality": 60,
+          "bytes": 14178,
+          "psnr": 38.47
+        },
+        {
+          "format": "WebP",
+          "quality": 82,
+          "bytes": 17932,
+          "psnr": 41.65
+        },
+        {
+          "format": "WebP",
+          "quality": 95,
+          "bytes": 24728,
+          "psnr": 44.75
+        },
+        {
+          "format": "PNG",
+          "quality": null,
+          "bytes": 34517,
+          "psnr": null
+        }
+      ]
+    },
+    {
+      "id": "texture",
+      "sourceBytes": 50296,
+      "rows": [
+        {
+          "format": "JPG",
+          "quality": 60,
+          "bytes": 43002,
+          "psnr": 33.96
+        },
+        {
+          "format": "JPG",
+          "quality": 82,
+          "bytes": 69740,
+          "psnr": 37.77
+        },
+        {
+          "format": "JPG",
+          "quality": 95,
+          "bytes": 126873,
+          "psnr": 43.94
+        },
+        {
+          "format": "WebP",
+          "quality": 60,
+          "bytes": 16074,
+          "psnr": 28.1
+        },
+        {
+          "format": "WebP",
+          "quality": 82,
+          "bytes": 20154,
+          "psnr": 43.62
+        },
+        {
+          "format": "WebP",
+          "quality": 95,
+          "bytes": 30586,
+          "psnr": 47.02
+        },
+        {
+          "format": "PNG",
+          "quality": null,
+          "bytes": 50296,
+          "psnr": null
+        }
+      ]
+    }
+  ]
+}
