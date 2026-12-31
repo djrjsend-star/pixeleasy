@@ -1,0 +1,79 @@
+{
+  "pillow": "13.0.0",
+  "jpeg": "6.2",
+  "seed": 20261231,
+  "rows": [
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 95,
+      "bytes": 1310165
+    },
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 82,
+      "bytes": 782710
+    },
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 60,
+      "bytes": 516059
+    },
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 40,
+      "bytes": 370578
+    },
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 20,
+      "bytes": 193087
+    },
+    {
+      "width": 1600,
+      "height": 1200,
+      "quality": 10,
+      "bytes": 96045
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 95,
+      "bytes": 269542
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 82,
+      "bytes": 141172
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 60,
+      "bytes": 77186
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 40,
+      "bytes": 53951
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 20,
+      "bytes": 28912
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "quality": 10,
+      "bytes": 14367
+    }
+  ]
+}

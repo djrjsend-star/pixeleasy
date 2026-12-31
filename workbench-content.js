@@ -29,6 +29,10 @@
     if(labLink){labLink.href=en?'/compression-lab-en':'/compression-lab';labLink.textContent=en?'Image compression lab':'이미지 압축 실험실';}
     else{const grid=document.querySelector('.tool-grid');if(grid){const a=document.createElement('a');a.id='lab-tool-link';a.className='tool-link';a.href=en?'/compression-lab-en':'/compression-lab';a.textContent=en?'Image compression lab':'이미지 압축 실험실';grid.append(a);}}
 
+    let guideLink=document.querySelector('#guides-tool-link');
+    const guideGrid=document.querySelector('.tool-grid');
+    if(!guideLink&&guideGrid){guideLink=document.createElement('a');guideLink.id='guides-tool-link';guideLink.className='tool-link';guideGrid.append(guideLink);}
+    if(guideLink){guideLink.href=en?'/guides-en':'/guides';guideLink.textContent=en?'Practical image guides':'사진·이미지 실용 가이드';}
     checkerApp?.sync(mode,en);
     const link=document.querySelector('#checker-tool-link');
     if(link){link.href=en?'/photo-checker-en':'/photo-checker';link.textContent=en?'Photo submission checker':'사진 제출 규격 검사';}
