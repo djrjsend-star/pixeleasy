@@ -9,10 +9,59 @@
   let last = '';
   const get = (key,en) => pages[key][Number(en)];
   const set = (el,value) => { if(el)el.textContent=value; };
+
+  let checkerPanel,checkerLabel,checkerMount,checkerApp,checkerLoading=false,latestMode='img',latestEn=false;
+  function ensureChecker(mode,en){
+    latestMode=mode;latestEn=en;
+    if(!checkerPanel){
+      const anchor=document.querySelector('#tool-guide');
+      if(!anchor)return;
+      const style=document.createElement('link');style.rel='stylesheet';style.href='/checker.css';document.head.append(style);
+      checkerPanel=document.createElement('details');checkerPanel.className='pe-inline';
+      checkerPanel.id='submission-checker';
+      checkerLabel=document.createElement('summary');checkerPanel.append(checkerLabel);
+      checkerMount=document.createElement('div');checkerPanel.append(checkerMount);
+      anchor.before(checkerPanel);
+      checkerPanel.addEventListener('toggle',()=>{if(checkerPanel.open)loadChecker();});
+    }
+    checkerLabel.textContent=en?'Check photo submission requirements':'사진 제출 규격 검사';
+    checkerApp?.sync(mode,en);
+    const link=document.querySelector('#checker-tool-link');
+    if(link){link.href=en?'/photo-checker-en':'/photo-checker';link.textContent=en?'Photo submission checker':'사진 제출 규격 검사';}
+    else{
+      const grid=document.querySelector('.tool-grid');if(grid){const a=document.createElement('a');a.id='checker-tool-link';a.className='tool-link';a.href=en?'/photo-checker-en':'/photo-checker';a.textContent=en?'Photo submission checker':'사진 제출 규격 검사';grid.append(a);}
+    }
+  }
+  function loadChecker(){
+    if(checkerApp||checkerLoading)return;
+    function mount(){
+      checkerLoading=false;checkerMount.replaceChildren();
+      const files=source=>{
+        if(typeof items==='undefined')return [];
+        if(source==='converted'&&latestMode==='pdf')return [];
+        return items.flatMap(i=>source==='original'?[{blob:i.f,name:i.f.name}]:i.blob&&!i.err?[{blob:i.blob,name:i.name}]:[]);
+      };
+      const defaults=(m=latestMode)=>{
+        const val=id=>document.getElementById(id)?.value||'';
+        if(m==='id')return {format:'JPG',kb:'',width:val('iw'),height:val('ih')};
+        if(m==='pdf')return {format:'any',kb:'',width:'',height:''};
+        return {format:val('fmt')||'any',kb:val('cap'),width:'',height:''};
+      };
+      checkerApp=window.PixelEasyCheck.mount(checkerMount,{en:latestEn,getFiles:files,getDefaults:defaults,isBusy:()=>typeof busy!=='undefined'&&busy});
+      checkerApp.sync(latestMode,latestEn);
+    }
+    if(window.PixelEasyCheck){mount();return;}
+    checkerLoading=true;
+    const script=document.createElement('script');script.src='/checker.js';
+    script.onload=mount;script.onerror=()=>{checkerLoading=false;checkerMount.textContent=latestEn?'Could not load checker. Close and reopen to retry.':'검사기를 불러오지 못했습니다. 닫았다 열어 다시 시도하세요.';script.remove();};
+    document.head.append(script);
+  }
+
   window.PixelEasyContent = {
     route(mode,en){return get(primary[mode],en).url;},
     currentRoute(mode,en){return get(keyFor(mode),en).url;},
     sync(mode,en){
+      ensureChecker(mode,en);
       const key=keyFor(mode),page=get(key,en);
       set(document.querySelector('h1 span'),page.h1);
       set(document.querySelector('h1 b'),page.accent);

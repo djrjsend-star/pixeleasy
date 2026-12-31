@@ -1,0 +1,32 @@
+.pe-check{display:grid;gap:16px;min-width:0}
+.pe-check p{margin:0;text-align:left;line-height:1.65}
+.pe-check-intro,.pe-check-note{font-size:.9rem}
+.pe-check-note{opacity:.8}
+.pe-check-quick{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.pe-check-quick span{font-weight:700;font-size:.875rem;margin-right:4px}
+.pe-check button,.pe-check select,.pe-check input{font:inherit;max-width:100%;min-width:0;border:1px solid #d9dbea;border-radius:9px;padding:9px 12px;color:inherit;background:#fff}
+.pe-check button{cursor:pointer;font-size:.875rem;font-weight:650}
+.pe-check input:focus-visible,.pe-check button:focus-visible,.pe-check select:focus-visible{outline:3px solid #8b79ff;outline-offset:2px}
+.pe-check button:disabled{opacity:.5;cursor:not-allowed}
+.pe-check-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pe-check label{display:flex;min-width:0;flex-direction:column;gap:5px;font-size:.875rem;font-weight:650}
+.pe-check label input,.pe-check label select{width:100%;font-weight:400}
+.pe-check-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.pe-check-toolbar label{flex:1 1 230px}
+.pe-check-toolbar .pe-check-run{background:#5545df!important;color:#fff!important;border-color:#5545df;font-size:1rem}
+.pe-check-status{font-weight:700}
+.pe-check-results{display:grid;gap:10px}
+.pe-check-result{border:1px solid #d9dbea;border-radius:12px;padding:14px;min-width:0;background:#f9f9fe}
+.pe-check-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pe-check-result-head strong{overflow-wrap:anywhere;font-size:1rem}
+.pe-check-result-head span{font-size:.8rem;font-weight:750;padding:3px 8px;border-radius:8px}
+.pe-pass{color:#13633c;background:#e3f8eb}
+.pe-fail{color:#a33b25;background:#fff0e9}
+.pe-check-result p{margin-top:6px;font-size:.875rem;overflow-wrap:anywhere}
+.pe-check-result ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-size:.85rem}
+.pe-check-ok{color:#17613e}.pe-check-no{color:#a33b25}
+.night .pe-check-result{background:#23263c;border-color:#4d5572}
+.night .pe-check-ok{color:#9ceabd}.night .pe-check-no{color:#ffc6a9}
+.night .pe-check input,.night .pe-check select,.night .pe-check button{background:#292d45;color:#f5f4ff;border-color:#57607d}
+.pe-inline{margin-top:20px}.pe-inline summary{font-weight:750;cursor:pointer}.pe-inline .pe-check{margin-top:14px}
+@media(max-width:420px){.pe-check-fields{grid-template-columns:1fr}.pe-check-toolbar{align-items:stretch}.pe-check-toolbar button{flex:1}.pe-check-quick button{font-size:.8rem;padding:7px 9px}}
