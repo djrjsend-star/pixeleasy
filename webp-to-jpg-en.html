@@ -68,6 +68,41 @@ details p{line-height:1.8}details .ref{display:inline-block;margin:4px 6px 4px 0
 .guide-steps{padding-left:1.4em;line-height:1.7;margin:0}.guide-steps li+li{margin-top:12px} #tool-faq details{margin-top:10px} #work-mode-note{margin:12px 0 0;text-align:left;font-size:13px}
 .pe-footer{flex-wrap:wrap;justify-content:flex-start;gap:12px}.pe-footer nav{display:flex;flex-wrap:wrap;gap:9px}.pe-footer nav a{font-size:.875rem;padding:7px 10px}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://pixeleasy.pages.dev/webp-to-jpg-en#page","url":"https://pixeleasy.pages.dev/webp-to-jpg-en","name":"Convert WebP to JPG | PixelEasy","description":"Convert WebP to widely supported JPEG files.","inLanguage":"en","isPartOf":{"@id":"https://pixeleasy.pages.dev/#website"}}]}</script>
+<style data-pe-bundle="checker.css">
+.pe-check{display:grid;gap:16px;min-width:0}
+.pe-check p{margin:0;text-align:left;line-height:1.65}
+.pe-check-intro,.pe-check-note{font-size:.9rem}
+.pe-check-note{opacity:.8}
+.pe-check-quick{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.pe-check-quick span{font-weight:700;font-size:.875rem;margin-right:4px}
+.pe-check button,.pe-check select,.pe-check input{font:inherit;max-width:100%;min-width:0;border:1px solid #d9dbea;border-radius:9px;padding:9px 12px;color:inherit;background:#fff}
+.pe-check button{cursor:pointer;font-size:.875rem;font-weight:650}
+.pe-check input:focus-visible,.pe-check button:focus-visible,.pe-check select:focus-visible{outline:3px solid #8b79ff;outline-offset:2px}
+.pe-check button:disabled{opacity:.5;cursor:not-allowed}
+.pe-check-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pe-check label{display:flex;min-width:0;flex-direction:column;gap:5px;font-size:.875rem;font-weight:650}
+.pe-check label input,.pe-check label select{width:100%;font-weight:400}
+.pe-check-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.pe-check-toolbar label{flex:1 1 230px}
+.pe-check-toolbar .pe-check-run{background:#5545df!important;color:#fff!important;border-color:#5545df;font-size:1rem}
+.pe-check-status{font-weight:700}
+.pe-check-results{display:grid;gap:10px}
+.pe-check-result{border:1px solid #d9dbea;border-radius:12px;padding:14px;min-width:0;background:#f9f9fe}
+.pe-check-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pe-check-result-head strong{overflow-wrap:anywhere;font-size:1rem}
+.pe-check-result-head span{font-size:.8rem;font-weight:750;padding:3px 8px;border-radius:8px}
+.pe-pass{color:#13633c;background:#e3f8eb}
+.pe-fail{color:#a33b25;background:#fff0e9}
+.pe-check-result p{margin-top:6px;font-size:.875rem;overflow-wrap:anywhere}
+.pe-check-result ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-size:.85rem}
+.pe-check-ok{color:#17613e}.pe-check-no{color:#a33b25}
+.night .pe-check-result{background:#23263c;border-color:#4d5572}
+.night .pe-check-ok{color:#9ceabd}.night .pe-check-no{color:#ffc6a9}
+.night .pe-check input,.night .pe-check select,.night .pe-check button{background:#292d45;color:#f5f4ff;border-color:#57607d}
+.pe-inline{margin-top:20px}.pe-inline summary{font-weight:750;cursor:pointer}.pe-inline .pe-check{margin-top:14px}
+@media(max-width:420px){.pe-check-fields{grid-template-columns:1fr}.pe-check-toolbar{align-items:stretch}.pe-check-toolbar button{flex:1}.pe-check-quick button{font-size:.8rem;padding:7px 9px}}
+
+</style>
 </head><body data-page="webp-to-jpg">
 <header><a class="brand-link" href="/en"><strong>Pixel<b>Easy</b></strong></a><button id="theme" aria-label="다크 모드" title="다크 모드">☾</button><button id="lang">English</button></header>
 <main><nav><button data-mode="img" data-t="이미지 변환|Images">Images</button><button data-mode="id" data-t="증명사진|ID photo">ID photo</button><button data-mode="pdf" data-t="사진 → PDF|Photo PDF">Photo PDF</button></nav><h1><span>Convert WebP to JPG</span> <b> free</b></h1><p data-t="WebP 파일을 호환성이 좋은 JPG로 변환합니다.|Convert WebP to widely supported JPEG files.">Convert WebP to widely supported JPEG files.</p>
@@ -100,7 +135,273 @@ details p{line-height:1.8}details .ref{display:inline-block;margin:4px 6px 4px 0
 <div class="pair"><figure><figcaption></figcaption><img alt=""></figure><figure><figcaption></figcaption><img alt=""></figure></div>
 <button class="primary" id="closeCompare" data-t="닫기|Close">Close</button></dialog>
 <noscript>이미지 변환을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
-<script src="/workbench-content.js"></script>
+<script data-pe-bundle="checker.js">
+/* PixelEasy submission checker — all file inspection is local to the browser. */
+(function(root){
+  'use strict';
+  const formats = ['JPG','PNG','WebP'];
+  const maxFiles = 20, maxBytes = 50e6;
+  function sniff(a) {
+    const eq=(n,s)=>[...s].every((c,i)=>a[n+i]===c.charCodeAt(0));
+    if(a.length>=8&&[137,80,78,71,13,10,26,10].every((x,i)=>a[i]===x))return 'PNG';
+    if(a.length>=3&&a[0]===255&&a[1]===216&&a[2]===255)return 'JPG';
+    if(a.length>=12&&eq(0,'RIFF')&&eq(8,'WEBP'))return 'WebP';
+    return null;
+  }
+  function parseRule({format='any',kb='',width='',height=''}={}) {
+    const num=(value,max)=>{
+      const str=String(value).trim();
+      if(!str)return null;
+      if(!/^\d+$/.test(str)||Number(str)<1||Number(str)>max)throw Error('invalid-rule');
+      return Number(str);
+    };
+    if(format!=='any'&&!formats.includes(format))throw Error('invalid-rule');
+    return {format,kb:num(kb,50000),width:num(width,30000),height:num(height,30000)};
+  }
+  function evaluate(meta,r) {
+    const checks=[];
+    if(meta.error)return {pass:false,checks:[{key:'decode',pass:false}]};
+    checks.push({key:'format',pass:r.format==='any'?formats.includes(meta.format):meta.format===r.format});
+    if(r.kb!==null)checks.push({key:'bytes',pass:meta.bytes<=r.kb*1000});
+    if(r.width!==null)checks.push({key:'width',pass:meta.width===r.width});
+    if(r.height!==null)checks.push({key:'height',pass:meta.height===r.height});
+    return {pass:checks.every(c=>c.pass),checks};
+  }
+  const cache=new WeakMap();
+  async function inspect(blob) {
+    if(cache.has(blob))return cache.get(blob);
+    const promise=(async()=>{
+      const meta={bytes:blob.size,format:null,width:null,height:null,error:null};
+      if(blob.size>maxBytes)return {...meta,error:'too-large'};
+      try{
+        meta.format=sniff(new Uint8Array(await blob.slice(0,16).arrayBuffer()));
+        if(!meta.format)return {...meta,error:'unsupported'};
+        const mime={JPG:"image/jpeg",PNG:"image/png",WebP:"image/webp"}[meta.format];
+        const url=URL.createObjectURL(blob.slice(0,blob.size,mime)),img=new Image();
+        try{
+          const dim=await new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(Error('timeout')),15000);
+            img.onload=()=>{clearTimeout(timer);resolve([img.naturalWidth,img.naturalHeight]);};
+            img.onerror=()=>{clearTimeout(timer);reject(Error('decode'));};
+            img.src=url;
+          });
+          [meta.width,meta.height]=dim;
+          if(!meta.width||!meta.height)throw Error('empty');
+          return meta;
+        }finally {img.onload=null;img.onerror=null;img.src='';URL.revokeObjectURL(url);}
+      }catch{return {...meta,error:'decode'};}
+    })();
+    cache.set(blob,promise);
+    return promise;
+  }
+  const words={
+    ko:{title:'사진 제출 규격 검사',intro:'사진을 선택하고 제출처가 요구하는 규격을 입력하세요. 파일을 변경하거나 전송하지 않습니다.',format:'허용 형식',any:'JPG / PNG / WebP 모두',limit:'파일당 최대 용량 (KB)',width:'정확한 가로 (px)',height:'정확한 세로 (px)',optional:'제한 없음',choose:'검사할 사진 선택 (최대 20장)',source:'검사 대상',original:'원본 사진',converted:'변환 결과',run:'규격 검사하기',clear:'목록 비우기',preset:'빠른 설정',custom:'직접 설정',local:'1KB = 1,000바이트. 브라우저에서 해석된 이미지 크기를 확인합니다. 기관의 최종 심사, 얼굴·배경·촬영 정보 등의 조건은 검사하지 않습니다.',waiting:'파일을 선택한 뒤 검사해 주세요.',busy:'변환이 끝난 뒤 검사해 주세요.',emptyOriginal:'변환 도구에서 사진을 먼저 선택해 주세요.',emptyConverted:'먼저 이미지 변환을 완료해 주세요. PDF 전체 파일은 이 검사기의 대상이 아닙니다.',checking:'검사 중…',invalid:'용량 및 픽셀 값은 범위 내 양의 정수로 입력하세요.',stale:'조건이나 파일이 변경되었습니다. 다시 검사해 주세요.',pass:'규격 충족',fail:'확인 필요',formatCheck:'실제 파일 형식',bytes:'정확한 파일 용량',pixels:'픽셀 크기',widthCheck:'가로 픽셀',heightCheck:'세로 픽셀',decode:'이미지 확인',unsupported:'지원되지 않는 파일 형식입니다. JPG·PNG·WebP만 검사합니다.',corrupt:'이미지를 읽을 수 없습니다. 파일 손상 여부를 확인하세요.',large:'50MB 초과 파일은 이 검사기에서 처리하지 않습니다.',unknown:'확인 불가',ok:'충족',no:'불충족',max:'한 번에 최대 20개 파일을 검사합니다. 초과 파일은 제외됩니다.',list:'파일별 검사 결과',passed:'충족',failed:'확인 필요',ext:'파일 확장자와 실제 형식이 다릅니다.',link:'독립 사진 규격 검사기 열기'},
+    en:{title:'Photo submission checker',intro:'Choose images and enter the recipient’s requirements. Your files are not changed or uploaded.',format:'Accepted format',any:'Any JPG / PNG / WebP',limit:'Maximum size per file (KB)',width:'Exact width (px)',height:'Exact height (px)',optional:'No limit',choose:'Select photos (up to 20)',source:'Files to check',original:'Original images',converted:'Converted images',run:'Check requirements',clear:'Clear list',preset:'Quick settings',custom:'Custom settings',local:'1 KB = 1,000 bytes. Dimensions are decoded by your browser. This does not assess official acceptance, face position, background or camera metadata.',waiting:'Select files and run the check.',busy:'Wait until conversion finishes.',emptyOriginal:'Choose images in the converter first.',emptyConverted:'Complete image conversion first. The full PDF is not supported by this checker.',checking:'Checking…',invalid:'Enter positive whole numbers within the input limits.',stale:'Files or settings changed. Run the check again.',pass:'Meets selected requirements',fail:'Needs attention',formatCheck:'Actual file format',bytes:'Exact file size',pixels:'Dimensions',widthCheck:'Width',heightCheck:'Height',decode:'Image decoding',unsupported:'Unsupported file. Only JPG, PNG and WebP are checked.',corrupt:'Could not decode image. Check for corruption.',large:'Files over 50 MB are not checked.',unknown:'Unknown',ok:'Pass',no:'Fail',max:'Up to 20 files per check. Extra files are excluded.',list:'Individual file results',passed:'Passed',failed:'Needs attention',ext:'Filename extension differs from the detected format.',link:'Open standalone photo checker'}
+  };
+  const node=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;};
+  function mount(container,{en=false,getFiles=null,getDefaults=null,isBusy=()=>false}={}) {
+    const inline=!!getFiles, prefix='pe-check-'+(inline?'inline':'page');
+    let lang=en?'en':'ko',t=words[lang],selected=[],generation=0,results=[],lastSource=[],lastMode='',prevBusy=false,checked=false;
+    const root=node('div',undefined,'pe-check');container.append(root);
+    const heading=node('p',t.intro,'pe-check-intro');root.append(heading);
+    const quick=node('div',undefined,'pe-check-quick'),quickLabel=node('span',t.preset);quick.append(quickLabel);root.append(quick);
+    const fields=node('div',undefined,'pe-check-fields');root.append(fields);
+    const inputs={},labels={};
+    function labelField(key,type,max) {
+      const lab=node('label');const caption=node('span');lab.append(caption);let inp=node(type==='select'?'select':'input');
+      inp.id=prefix+'-'+key;lab.htmlFor=inp.id; if(type!=='select'){inp.type='number';inp.min='1';inp.max=String(max);inp.step='1';inp.inputMode='numeric';}
+      lab.append(inp);fields.append(lab);inputs[key]=inp;labels[key]=caption;return inp;
+    }
+    const sel=labelField('format','select');for(const f of ['any',...formats]) {const o=node('option',f);o.value=f;sel.append(o);}
+    labelField('kb','number',50000);labelField('width','number',30000);labelField('height','number',30000);
+    const presets=[
+      ['100 KB · JPG',{format:'JPG',kb:100,width:'',height:''}],
+      ['500 KB · JPG',{format:'JPG',kb:500,width:'',height:''}],
+      ['1 MB · JPG',{format:'JPG',kb:1000,width:'',height:''}],
+      ['354 × 472 px · JPG',{format:'JPG',kb:'',width:354,height:472}],
+      ['413 × 531 px · JPG',{format:'JPG',kb:'',width:413,height:531}],
+      ['600 × 600 px · JPG',{format:'JPG',kb:'',width:600,height:600}]
+    ];
+    function setRule(r){for(const key of Object.keys(inputs))inputs[key].value=r[key]??(key==='format'?'any':'');invalidate();}
+    for(const [name,r] of presets){const b=node('button',name);b.type='button';b.addEventListener('click',()=>setRule(r));quick.append(b);}
+    for(const i of Object.values(inputs))i.addEventListener('input',invalidate);
+    const toolbar=node('div',undefined,'pe-check-toolbar');root.append(toolbar);
+    let file=null,fileLabel=null,source=null,sourceLabel=null,clear=null;
+    if(inline){
+      sourceLabel=node('label');sourceLabel.htmlFor=prefix+'-source';const span=node('span');sourceLabel.append(span);source=node('select');source.id=prefix+'-source';for(const value of ['original','converted']){const o=node('option');o.value=value;source.append(o);}source.value=getFiles('converted').length?'converted':'original';sourceLabel.append(source);toolbar.append(sourceLabel);source.addEventListener('change',invalidate);
+    }else{
+      fileLabel=node('label');fileLabel.htmlFor=prefix+'-files';const span=node('span');fileLabel.append(span);file=node('input');file.type='file';file.multiple=true;file.accept='image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp';file.id=prefix+'-files';fileLabel.append(file);toolbar.append(fileLabel);
+      file.addEventListener('change',()=>{selected=Array.from(file.files||[]).map(blob=>({blob,name:blob.name}));invalidate();if(selected.length)check();});
+      clear=node('button');clear.type='button';clear.addEventListener('click',()=>{selected=[];file.value='';invalidate();});
+    }
+    const run=node('button',t.run,'pe-check-run');run.type='button';run.addEventListener('click',check);
+    toolbar.append(run);if(clear)toolbar.append(clear);
+    const status=node('p',t.waiting,'pe-check-status');status.setAttribute('role','status');root.append(status);
+    const list=node('div',undefined,'pe-check-results');list.setAttribute('role','region');root.append(list);
+    const note=node('p',t.local,'pe-check-note');root.append(note);
+    function getCurrent(){return inline?getFiles(source.value):selected;}
+    function rule(){return parseRule(Object.fromEntries(Object.entries(inputs).map(([key,i])=>[key,i.value])));}
+    function redraw(){
+      list.replaceChildren();
+      if(!checked)return;
+      const pass=results.filter(x=>x.result.pass).length;
+      status.textContent=pass+' / '+results.length+' '+t.passed+' · '+(results.length-pass)+' '+t.failed;
+      for(const {name,meta,result} of results){
+        const row=node('article',undefined,'pe-check-result'),top=node('div',undefined,'pe-check-result-head');top.append(node('strong',name),node('span',result.pass?t.pass:t.fail,result.pass?'pe-pass':'pe-fail'));row.append(top);
+        row.append(node('p',(meta.format||t.unknown)+' · '+new Intl.NumberFormat(lang).format(meta.bytes)+' B · '+(meta.width&&meta.height?meta.width+' × '+meta.height+' px':t.unknown)));
+        if(meta.error){row.append(node('p',t[meta.error==='too-large'?'large':meta.error==='unsupported'?'unsupported':'corrupt'],'pe-check-note'));}
+        else{
+          const names={format:t.formatCheck,bytes:t.bytes,width:t.widthCheck,height:t.heightCheck};
+          const ul=node('ul');for(const c of result.checks)ul.append(node('li',(c.pass?'✓ ':'✕ ')+names[c.key]+': '+(c.pass?t.ok:t.no),c.pass?'pe-check-ok':'pe-check-no'));row.append(ul);
+          const ext=name.match(/\.([a-z0-9]+)$/i)?.[1].toLowerCase();
+          if(ext&&!(meta.format==='JPG'?['jpg','jpeg','jpe'].includes(ext):ext===meta.format.toLowerCase()))row.append(node('p',t.ext,'pe-check-note'));
+        }
+        list.append(row);
+      }
+    }
+    function invalidate(){generation++;checked=false;results=[];list.replaceChildren();run.disabled=inline&&isBusy();status.textContent=run.disabled?t.busy:getCurrent().length?t.stale:t.waiting;}
+    async function check(){
+      if(inline&&isBusy())return;
+      let r;try{if(Object.values(inputs).some(i=>!i.checkValidity()))throw Error("invalid-rule");r=rule();}catch{invalidate();status.textContent=t.invalid;return;}
+      const all=getCurrent();if(!all.length){invalidate();status.textContent=inline?(source.value==='converted'?t.emptyConverted:t.emptyOriginal):t.waiting;return;}
+      const token=++generation;checked=false;list.replaceChildren();run.disabled=true;status.textContent=t.checking;const rows=[];
+      try{
+        for(const {blob,name} of all.slice(0,maxFiles)){const meta=await inspect(blob);if(token!==generation)return;rows.push({name,meta,result:evaluate(meta,r)});}
+        if(token!==generation)return;results=rows;checked=true;redraw();if(all.length>maxFiles)status.textContent+=' · '+t.max;
+      }finally{if(token===generation)run.disabled=inline&&isBusy();}
+    }
+    function localize(next){
+      lang=next?'en':'ko';t=words[lang];heading.textContent=t.intro;quickLabel.textContent=t.preset;
+      labels.format.textContent=t.format;labels.kb.textContent=t.limit;labels.width.textContent=t.width;labels.height.textContent=t.height;sel.options[0].textContent=t.any;
+      for(const i of [inputs.kb,inputs.width,inputs.height])i.placeholder=t.optional;
+      if(source){sourceLabel.firstElementChild.textContent=t.source;source.options[0].textContent=t.original;source.options[1].textContent=t.converted;}
+      if(fileLabel)fileLabel.firstElementChild.textContent=t.choose;if(clear)clear.textContent=t.clear;
+      run.textContent=t.run;note.textContent=t.local;list.setAttribute('aria-label',t.list);
+      if(checked)redraw();else invalidate();
+    }
+    function sync(mode,nextEn){
+      if(lang!==(nextEn?'en':'ko'))localize(nextEn);
+      if(!inline)return;
+      const cur=getCurrent().map(x=>x.blob),busy=isBusy();
+      if(mode!==lastMode){lastMode=mode;if(getDefaults)setRule(getDefaults(mode));}
+      if(prevBusy!==busy||cur.length!==lastSource.length||cur.some((x,i)=>x!==lastSource[i])){lastSource=cur;prevBusy=busy;invalidate();}
+    }
+    setRule(inline?(getDefaults?.()||{format:'any'}):presets[0][1]);localize(en);return {sync,check,localize};
+  }
+  const api={sniff,parseRule,evaluate,inspect,mount,words};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.PixelEasyCheck=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script data-pe-bundle="workbench-content.js">
+/* PixelEasy: page-specific content and queue-preserving mode navigation. */
+(() => {
+  "use strict";
+  const pages = {"index":[{"title":"사진 용량 줄이기 100KB · 500KB · 1MB 및 JPG·PNG·WebP 변환 | PixelEasy","h1":"사진 용량 줄이기 및 이미지 변환","accent":" 무료","desc":"사진을 서버에 보내지 않고 용량, 크기, 형식을 한 번에 조절하세요.","guide":"<h2>사진을 용량과 용도에 맞게 준비하기</h2><ol class=\"guide-steps\"><li>먼저 제출처가 요구하는 형식, 최대 바이트 수, 가로·세로 픽셀을 확인하세요. 세 조건은 서로 다릅니다. 예를 들어 100KB 제한이 있어도 354×472px 조건까지 자동으로 충족되는 것은 아닙니다.</li><li>여러 사진을 선택한 뒤 JPG(호환성), WebP(웹 사진), PNG(투명 배경이 필요한 그림) 중 용도에 맞는 형식을 고르세요. 가로 크기를 비워 두면 원본보다 크게 확대하지 않습니다. 목표 용량을 적용하면 필요에 따라 해상도가 감소할 수 있습니다.</li><li>변환 후 파일마다 용량과 가로×세로를 확인하세요. 전후 비교에서 글자, 얼굴, 투명 배경을 검사한 다음 개별 파일 또는 ZIP으로 저장하세요. 원본은 따로 보관하세요.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>어떤 옵션을 먼저 바꿀까요?</summary><p>사진이 너무 크다면 허용 범위 안에서 해상도를 먼저 조정하고 목표 용량을 적용하세요. 글자나 로고라면 너무 작은 해상도는 피하고 결과를 확대해 확인하세요.</p></details><details><summary>파일이 열리지 않아요</summary><p>HEIC는 브라우저가 직접 디코딩할 수 있을 때만 지원합니다. 기기의 사진 앱에서 JPG로 내보낸 뒤 다시 선택하세요.</p></details>","url":"/"},{"title":"Compress and convert images | PixelEasy","h1":"Compress and convert images","accent":" free","desc":"Compress, resize and convert multiple images privately in your browser.","guide":"<h2>Prepare images for their intended use</h2><ol class=\"guide-steps\"><li>First check the accepted format, maximum bytes and required pixel dimensions. These are separate constraints: meeting 100 KB does not necessarily meet a 354 × 472 px requirement.</li><li>Select images and choose JPG for compatibility, WebP for web photos, or PNG for artwork requiring transparency. Leave width blank to avoid enlarging the original. A size cap may reduce dimensions.</li><li>Review bytes and dimensions for each output. Compare text, faces and transparent areas before downloading individual files or a ZIP. Keep your originals.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>Which setting should I change first?</summary><p>If a photo is too large, consider resizing within the allowed dimensions before applying a size cap. Keep text and logos sufficiently large and inspect them at zoom.</p></details><details><summary>What if an image cannot be opened?</summary><p>HEIC requires native browser decoding support. Export a JPG using your device’s photo app and try again.</p></details>","url":"/en"}],"compress-100kb":[{"title":"사진 100KB 이하로 줄이기 | PixelEasy","h1":"사진 100KB 이하로 줄이기","accent":" 무료","desc":"100KB 이하 JPG를 만들도록 기본 설정했습니다. 필요하면 형식을 바꿀 수 있어요.","guide":"<h2>100KB 이하의 사진 만들기</h2><ol class=\"guide-steps\"><li>신청서에 100KB 제한이 있으면 이 페이지의 최대 용량은 기본 100KB, 저장 형식은 JPG로 설정됩니다. PixelEasy의 100KB는 100,000바이트입니다. 사진마다 제한이 적용됩니다.</li><li>예를 들어 원본이 1,000,000바이트라면 100,000바이트 이하로 줄이려면 90% 이상 줄여야 합니다. 세부 정보가 많은 사진은 이 과정에서 해상도 또는 화질이 낮아질 수 있습니다. 이 수치는 계산 예시이며 실제 압축 결과가 아닙니다.</li><li>변환 뒤 결과 용량뿐 아니라 픽셀 크기를 보고, 전후 비교 화면에서 작은 글씨와 얼굴을 확인하세요. 허용 규격을 충족하지 못하면 불필요한 여백을 잘라 재시도하세요. 제출처가 고정 픽셀을 요구하면 해상도가 줄어든 결과를 그대로 제출하지 마세요.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>99.9KB인데 업로드가 안 돼요</summary><p>파일 확장자뿐 아니라 실제 형식, 정확한 바이트 수, 픽셀 규격, 파일 개수 제한을 확인하세요. 제출처에 따라 추가 조건이 있습니다.</p></details><details><summary>PNG를 100KB 이하로 줄일 수 있나요?</summary><p>PNG는 손실 압축 화질 슬라이더를 사용하지 않으므로 목표 크기를 위해 픽셀을 줄일 수 있습니다. 투명도가 필요하지 않으면 JPG도 비교해 보세요.</p></details>","url":"/compress-100kb"},{"title":"Compress images to 100 KB | PixelEasy","h1":"Compress images to 100 KB","accent":" free","desc":"Start with a 100 KB limit and JPEG output; change the format if needed.","guide":"<h2>Prepare an image under 100 KB</h2><ol class=\"guide-steps\"><li>This page starts with a 100 KB cap and JPG output for forms with small attachment limits. Here 100 KB means 100,000 bytes, applied to each photo.</li><li>For example, reducing a 1,000,000-byte original to 100,000 bytes requires a reduction of at least 90%. Detailed photos may lose quality or resolution. This is an arithmetic example, not a measured compression result.</li><li>After conversion, compare bytes, dimensions and legibility of text or faces. Crop unused margins and retry if needed. If the form requires fixed dimensions, do not submit an output whose dimensions have changed.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>Why might a 99.9 KB file be rejected?</summary><p>Check the actual format, exact byte count, pixel dimensions and number of files, not just the extension. Recipients may impose additional rules.</p></details><details><summary>Can PNG fit under 100 KB?</summary><p>PNG does not use the lossy quality slider, so meeting a cap may require reducing dimensions. Compare JPG if transparency is unnecessary.</p></details>","url":"/compress-100kb-en"}],"compress-500kb":[{"title":"사진 500KB 이하로 줄이기 | PixelEasy","h1":"사진 500KB 이하로 줄이기","accent":" 무료","desc":"사진 한 장당 500KB 제한으로 일괄 압축하세요.","guide":"<h2>여러 장의 사진을 각각 500KB 이하로 만들기</h2><ol class=\"guide-steps\"><li>사진을 여러 개 선택하면 500KB 상한이 각각의 파일에 적용됩니다. JPG 기본 설정을 사용하되 제출처가 PNG나 WebP를 요구하면 형식을 변경하세요.</li><li>예를 들어 결과가 480KB, 420KB, 350KB인 세 파일은 각각 500KB 미만이지만 합계는 1,250KB입니다. 이메일이나 웹사이트가 전체 첨부 용량을 제한한다면 각 파일의 목표 크기를 더 낮춰야 할 수 있습니다.</li><li>파일마다 필요한 해상도가 다를 수 있으므로 결과의 픽셀 크기와 작은 글자를 확인하세요. 개별 저장 또는 ZIP 저장을 사용하세요. ZIP 파일 전체의 크기는 이미지별 상한을 의미하지 않습니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>500KB에서 더 작은 용량이 필요해졌어요</summary><p>100KB 버튼 또는 직접 입력 칸으로 목표를 변경하고 다시 변환하세요. 화질 저하가 크면 원본의 불필요한 여백을 먼저 제거하세요.</p></details><details><summary>압축한 사진이 커 보이는 건 왜죠?</summary><p>파일 용량과 화면 표시 크기는 별개입니다. 두 사진의 픽셀이 같더라도 압축 방식에 따라 바이트 수가 다릅니다.</p></details>","url":"/compress-500kb"},{"title":"Compress images to 500 KB | PixelEasy","h1":"Compress images to 500 KB","accent":" free","desc":"Batch compress photos using a 500 KB limit per image.","guide":"<h2>Prepare multiple photos under 500 KB each</h2><ol class=\"guide-steps\"><li>Select several photos to apply a separate 500 KB limit to every file. JPG is the default; change it if the recipient requires PNG or WebP.</li><li>Three illustrative outputs of 480, 420 and 350 KB each meet a 500 KB per-file limit, but total 1,250 KB. For a total attachment limit, you may need a smaller cap per image.</li><li>Check dimensions and fine detail separately for each file, then use individual downloads or ZIP. The ZIP itself is not subject to the per-image cap.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>What if I need a smaller limit?</summary><p>Choose 100 KB or enter a custom cap and convert again. If quality drops too much, crop unnecessary borders from the original first.</p></details><details><summary>Why does a compressed photo still look large?</summary><p>File bytes and displayed size are separate. Equal pixel dimensions do not imply equal file sizes.</p></details>","url":"/compress-500kb-en"}],"webp-to-jpg":[{"title":"WebP JPG 변환 | PixelEasy","h1":"WebP JPG 변환","accent":" 무료","desc":"WebP 파일을 호환성이 좋은 JPG로 변환합니다.","guide":"<h2>WebP를 JPG로 변환할 때 확인할 점</h2><ol class=\"guide-steps\"><li>WebP를 받지 않는 신청서나 프로그램에서 사용할 때 JPG 출력이 필요할 수 있습니다. WebP 파일을 선택하고 JPG 기본 설정을 확인한 뒤 변환하세요. 확장자 이름만 바꾸는 것은 변환이 아닙니다.</li><li>투명한 WebP는 JPG가 알파 채널을 지원하지 않기 때문에 이 도구에서 흰 배경으로 합성됩니다. 움직이는 WebP도 정지 이미지 한 장으로 처리됩니다. 두 속성을 유지해야 한다면 원본 WebP를 보관하세요.</li><li>최대 화질 설정을 조절해 비교하고, 용량 상한은 필요한 경우만 설정하세요. JPG로 다시 압축하면 추가 손실이 생길 수 있으며 결과 용량이 더 커질 수도 있습니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>WebP가 JPG보다 작은 이유는?</summary><p>각 인코더가 이미지의 반복과 세부 정보를 다르게 표현합니다. 어떤 형식이 더 작은지는 사진과 화질 설정에 따라 달라지므로 동일한 사진으로 확인하세요.</p></details><details><summary>투명 배경이 꼭 필요하다면?</summary><p>JPG 대신 PNG 또는 WebP를 선택하세요. 이미 흰색으로 합성된 JPG를 다시 PNG로 변환해도 투명도가 복원되지는 않습니다.</p></details>","url":"/webp-to-jpg"},{"title":"Convert WebP to JPG | PixelEasy","h1":"Convert WebP to JPG","accent":" free","desc":"Convert WebP to widely supported JPEG files.","guide":"<h2>Convert WebP to JPG safely</h2><ol class=\"guide-steps\"><li>A legacy app or form may require JPG instead of WebP. Select a WebP, confirm JPG output and convert; renaming the extension alone is not conversion.</li><li>JPG has no alpha channel, so transparent WebP is composited onto white here. Animated WebP becomes a still image. Keep the source if either property is essential.</li><li>Compare outputs at different maximum quality settings and use a size cap only when needed. Re-encoding as JPG may introduce loss and may increase file size.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>Why can WebP be smaller?</summary><p>Encoders represent repeated patterns and detail differently. Which format is smaller depends on the image and settings; compare the same source.</p></details><details><summary>What if transparency is essential?</summary><p>Choose PNG or WebP instead. Re-encoding a flattened JPG as PNG will not restore transparency.</p></details>","url":"/webp-to-jpg-en"}],"jpg-to-png":[{"title":"JPG PNG 변환 | PixelEasy","h1":"JPG PNG 변환","accent":" 무료","desc":"JPG 사진을 PNG 형식으로 저장하세요.","guide":"<h2>JPG를 PNG로 바꿔야 하는 상황</h2><ol class=\"guide-steps\"><li>편집 프로그램이나 업로드 양식이 PNG를 요구할 때 JPG를 선택하고 PNG로 변환하세요. PNG는 변환 시점의 픽셀을 손실 없이 저장하지만 JPG에서 이미 사라진 세부 정보는 되살리지 못합니다.</li><li>JPG의 흰 배경은 변환 후에도 흰색입니다. 배경 제거는 이 도구가 제공하는 기능이 아닙니다. 원본 해상도 유지가 중요하면 용량 제한과 최대 가로 크기를 비워 두세요.</li><li>변환 후 동일한 픽셀 크기라도 PNG가 더 커질 수 있습니다. 예를 들어 400×400 이미지는 160,000개 픽셀을 담지만 정확한 파일 크기는 압축 방식과 그림의 복잡도에 달려 있습니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>왜 화질 옵션이 비활성화되나요?</summary><p>PNG는 JPG와 같은 손실 압축 화질 슬라이더를 쓰지 않습니다. 파일 크기를 줄이려면 픽셀 크기를 조절하거나 적합한 출력 형식을 선택하세요.</p></details><details><summary>PNG로 바꾸면 사진이 선명해지나요?</summary><p>아닙니다. 포맷 변환만으로 손실된 세부 정보가 생기지는 않습니다. PNG는 추가 손실 압축을 피해야 할 편집 중간 단계에 유용할 수 있습니다.</p></details>","url":"/jpg-to-png"},{"title":"Convert JPG to PNG | PixelEasy","h1":"Convert JPG to PNG","accent":" free","desc":"Save JPEG photos in PNG format.","guide":"<h2>When to convert JPG to PNG</h2><ol class=\"guide-steps\"><li>Use this mode when an editor or upload form requires PNG. PNG preserves the decoded pixels without lossy compression, but cannot restore information previously lost in JPG.</li><li>A white background in JPG remains white. Background removal is not supported. If preserving dimensions matters, leave the size cap and maximum width empty.</li><li>A PNG may be larger even when its dimensions match. A 400 × 400 image contains 160,000 pixels, but its encoded size depends on compression and image complexity.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>Why is the quality control disabled?</summary><p>PNG does not use the JPG-style lossy quality slider. Resize the image or choose an appropriate output format to reduce bytes.</p></details><details><summary>Will PNG make the photo sharper?</summary><p>No. Format conversion cannot create lost detail. PNG can be useful as an intermediate editing format when avoiding an additional lossy encode.</p></details>","url":"/jpg-to-png-en"}],"crop-image":[{"title":"이미지 비율 자르기 | PixelEasy","h1":"이미지 비율 자르기","accent":" 무료","desc":"정사각형, 4:5, 9:16 등 원하는 비율로 가운데 자르기.","guide":"<h2>비율 자르기와 해상도 조절의 차이</h2><ol class=\"guide-steps\"><li>원하는 비율을 골라 가운데 기준으로 자릅니다. 1:1은 정사각형, 4:5는 세로 사진, 9:16은 세로 화면에 맞는 형태입니다. 원본 비율을 선택하면 비율로 인한 잘림을 피합니다.</li><li>예를 들어 1200×800px 가로 사진을 1:1로 자르면 가운데 기준 800×800이 되고 좌우 200px씩 사라집니다. 이 계산은 리사이즈나 용량 감소가 없는 단순 자르기 예시입니다.</li><li>사진을 먼저 회전하면 잘리는 방향이 달라집니다. 변환 후 전후 비교로 얼굴, 글자, 가장자리 요소가 잘리지 않았는지 확인하세요. 위치를 세밀하게 조절하는 기능은 증명사진 도구에서 사용할 수 있습니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>4:5로 자르면 픽셀도 정해지나요?</summary><p>아닙니다. 800×1000과 400×500은 둘 다 4:5입니다. 픽셀 수를 제한하려면 최대 가로 크기 또는 증명사진 도구의 정확한 치수 설정을 이용하세요.</p></details><details><summary>가장자리 글자가 잘려요</summary><p>가운데 자르기 특성상 잘릴 수 있습니다. 원본 비율이나 더 비슷한 비율을 사용하세요. 원본 파일을 먼저 보관하세요.</p></details>","url":"/crop-image"},{"title":"Crop images to an aspect ratio | PixelEasy","h1":"Crop images to an aspect ratio","accent":" free","desc":"Center-crop photos to square, 4:5, 9:16 and other ratios.","guide":"<h2>Cropping ratio versus pixel dimensions</h2><ol class=\"guide-steps\"><li>Choose a ratio to crop around the center. 1:1 is square, 4:5 portrait and 9:16 a vertical screen shape. Original ratio avoids ratio-based cropping.</li><li>For example, center-cropping a 1200 × 800 image to 1:1 gives 800 × 800, losing 200 px on each side before resizing or size-cap reduction.</li><li>Rotating first changes the cropping direction. Compare results to ensure faces, text and edge elements survive. Use the ID photo tool for positional adjustments.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>Does 4:5 specify the pixel dimensions?</summary><p>No. 800 × 1000 and 400 × 500 both have a 4:5 ratio. Use the width cap or exact dimensions in the ID photo tool when necessary.</p></details><details><summary>What if text at the edges is cut off?</summary><p>Center cropping can remove edges. Choose the original ratio or a closer ratio and keep your originals.</p></details>","url":"/crop-image-en"}],"id-photo":[{"title":"증명사진 크기 맞추기 | PixelEasy","h1":"증명사진 크기 맞추기","accent":"","desc":"원하는 가로·세로 픽셀과 얼굴 위치를 조정해 JPG로 저장하세요.","guide":"<h2>제출처가 지정한 증명사진 픽셀 맞추기</h2><ol class=\"guide-steps\"><li>먼저 제출 페이지의 공식 규격을 확인하세요. 354×472, 413×531, 600×600은 편의를 위한 픽셀 프리셋이며 특정 기관의 최신 규격이나 승인 조건을 보장하지 않습니다. 직접 입력으로 요구 크기를 설정할 수 있습니다.</li><li>예를 들어 354×472는 3:4 비율입니다. 가로로 긴 원본을 이 비율로 맞추면 일부 좌우가 잘릴 수 있습니다. 가로 위치를 옮겨 얼굴 중심을 잡고, 세로가 긴 경우 세로 위치를 조정해 변환 결과를 비교하세요.</li><li>저장된 JPG의 가로×세로와 용량을 각각 확인하세요. 작은 원본은 확대될 수 있지만 새로운 세부 정보가 생기지는 않습니다. 배경색, 얼굴 크기, 표정 등의 규정은 직접 확인해야 합니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>픽셀과 용량을 동시에 맞추려면?</summary><p>증명사진을 먼저 저장한 다음 이미지 변환 도구에서 용량을 줄이고 픽셀을 재확인하세요. 용량 상한 때문에 해상도가 달라졌다면 제출 조건을 만족하지 못할 수 있습니다.</p></details><details><summary>cm와 px는 같은가요?</summary><p>인쇄 크기와 픽셀 수는 DPI에 따라 달라집니다. 웹 제출에서는 제출처가 지정한 픽셀 값을 따르세요.</p></details>","url":"/id-photo"},{"title":"Resize ID photos | PixelEasy","h1":"ID photo resizer","accent":"","desc":"Set exact pixel dimensions and adjust positioning before saving as JPEG.","guide":"<h2>Match required ID photo dimensions</h2><ol class=\"guide-steps\"><li>Check the recipient’s official requirements first. The 354 × 472, 413 × 531 and 600 × 600 presets are pixel conveniences, not guarantees of an agency’s current rules or acceptance. You can enter exact dimensions.</li><li>For example, 354 × 472 is a 3:4 ratio. A wide source may lose its sides. Adjust horizontal position to center the face or vertical position for taller sources, then compare the converted output.</li><li>Check the saved JPG’s dimensions and byte size separately. Small originals may be enlarged, but no new detail is created. Independently check background, face size, expression and other rules.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>How do I meet pixel and byte limits together?</summary><p>Save the resized portrait first, compress in Images, then recheck pixels. If the cap caused resizing, the result may not meet the required dimensions.</p></details><details><summary>Are centimeters and pixels interchangeable?</summary><p>Printed size depends on DPI. For web submissions, follow the recipient’s specified pixel dimensions.</p></details>","url":"/id-photo-en"}],"photo-to-pdf":[{"title":"사진을 PDF로 변환 | PixelEasy","h1":"여러 사진을 하나의 PDF로","accent":"","desc":"여러 사진을 순서대로 배치해 하나의 A4 PDF로 저장하세요.","guide":"<h2>여러 장의 서류 사진을 순서대로 PDF 만들기</h2><ol class=\"guide-steps\"><li>문서 사진을 선택하고 목록의 ↑↓ 버튼으로 순서를 맞추세요. 옆으로 누운 사진은 개별 회전 버튼으로 조정하고 PDF 만들기를 누르세요. 사진 한 장이 A4 한 페이지에 배치됩니다.</li><li>예를 들어 신청서, 첨부서류, 동의서 순으로 사진 세 장을 정렬하면 PDF도 같은 순서의 세 페이지가 됩니다. 저장 버튼을 눌러 다운로드한 뒤 별도의 PDF 뷰어에서 열어 순서와 방향을 확인하세요.</li><li>PDF용 사진은 긴 변이 최대 2400px로 줄어들 수 있고 투명 배경은 흰색이 됩니다. 작은 글자와 서명은 확대해 가독성을 확인하세요. 이 기능은 이미지 기반 PDF를 생성하며 OCR이나 텍스트 편집은 지원하지 않습니다.</li></ol>","faq":"<h2>자주 묻는 질문</h2><details><summary>PDF가 너무 크면 어떻게 하나요?</summary><p>이미지 변환 메뉴에서 원본 문서 사진을 적정 용량으로 줄이고 가독성을 확인한 후 PDF로 다시 만드세요. PDF 전체 크기는 사진 수와 복잡도에 따라 달라집니다.</p></details><details><summary>문서에서 글자를 검색할 수 있나요?</summary><p>이 도구는 사진을 PDF 페이지에 넣으며 텍스트 인식 레이어를 생성하지 않습니다. 검색 가능한 문서가 필요하면 별도의 OCR 도구가 필요합니다.</p></details>","url":"/photo-to-pdf"},{"title":"Convert photos to PDF | PixelEasy","h1":"Combine photos into a PDF","accent":"","desc":"Combine several photos into a single A4 PDF in your chosen order.","guide":"<h2>Arrange document photos into one PDF</h2><ol class=\"guide-steps\"><li>Select document photos, use ↑↓ to arrange them and rotate sideways images individually before choosing Create PDF. Each photo occupies one A4 page.</li><li>For example, arranging an application, attachment and consent form in that order creates three pages in the same order. Download using Save PDF and open it in a PDF viewer to verify order and orientation.</li><li>Images may be resized to a maximum long edge of 2400 px, and transparent areas become white. Zoom in to check fine print and signatures. The result is image-based; OCR and text editing are not supported.</li></ol>","faq":"<h2>Frequently asked questions</h2><details><summary>What if the PDF is too large?</summary><p>Compress source document photos in Images and check legibility before rebuilding the PDF. Total size depends on the number and complexity of images.</p></details><details><summary>Can I search text in the PDF?</summary><p>This tool embeds photographs without a recognized text layer. A separate OCR tool is needed for searchable documents.</p></details>","url":"/photo-to-pdf-en"}]};
+  const landing = document.body.dataset.page;
+  const landingMode = landing === 'id-photo' ? 'id' : landing === 'photo-to-pdf' ? 'pdf' : 'img';
+  const primary = {img:'index',id:'id-photo',pdf:'photo-to-pdf'};
+  const keyFor = mode => mode === landingMode ? landing : primary[mode];
+  let last = '';
+  const get = (key,en) => pages[key][Number(en)];
+  const set = (el,value) => { if(el)el.textContent=value; };
+
+  let checkerPanel,checkerLabel,checkerMount,checkerApp,checkerLoading=false,latestMode='img',latestEn=false;
+  function ensureChecker(mode,en){
+    latestMode=mode;latestEn=en;
+    if(!checkerPanel){
+      const anchor=document.querySelector('#tool-guide');
+      if(!anchor)return;
+      /* checker styles already bundled into the page */
+      checkerPanel=document.createElement('details');checkerPanel.className='pe-inline';
+      checkerPanel.id='submission-checker';
+      checkerLabel=document.createElement('summary');checkerPanel.append(checkerLabel);
+      checkerMount=document.createElement('div');checkerPanel.append(checkerMount);
+      anchor.before(checkerPanel);
+      checkerPanel.addEventListener('toggle',()=>{if(checkerPanel.open)loadChecker();});
+    }
+    checkerLabel.textContent=en?'Check photo submission requirements':'사진 제출 규격 검사';
+    const labLink=document.querySelector('#lab-tool-link');
+    if(labLink){labLink.href=en?'/compression-lab-en':'/compression-lab';labLink.textContent=en?'Image compression lab':'이미지 압축 실험실';}
+    else{const grid=document.querySelector('.tool-grid');if(grid){const a=document.createElement('a');a.id='lab-tool-link';a.className='tool-link';a.href=en?'/compression-lab-en':'/compression-lab';a.textContent=en?'Image compression lab':'이미지 압축 실험실';grid.append(a);}}
+
+    let guideLink=document.querySelector('#guides-tool-link');
+    const guideGrid=document.querySelector('.tool-grid');
+    if(!guideLink&&guideGrid){guideLink=document.createElement('a');guideLink.id='guides-tool-link';guideLink.className='tool-link';guideGrid.append(guideLink);}
+    if(guideLink){guideLink.href=en?'/guides-en':'/guides';guideLink.textContent=en?'Practical image guides':'사진·이미지 실용 가이드';}
+    checkerApp?.sync(mode,en);
+    const link=document.querySelector('#checker-tool-link');
+    if(link){link.href=en?'/photo-checker-en':'/photo-checker';link.textContent=en?'Photo submission checker':'사진 제출 규격 검사';}
+    else{
+      const grid=document.querySelector('.tool-grid');if(grid){const a=document.createElement('a');a.id='checker-tool-link';a.className='tool-link';a.href=en?'/photo-checker-en':'/photo-checker';a.textContent=en?'Photo submission checker':'사진 제출 규격 검사';grid.append(a);}
+    }
+  }
+  function loadChecker(){
+    if(checkerApp||checkerLoading)return;
+    function mount(){
+      checkerLoading=false;checkerMount.replaceChildren();
+      const files=source=>{
+        if(typeof items==='undefined')return [];
+        if(source==='converted'&&latestMode==='pdf')return [];
+        return items.flatMap(i=>source==='original'?[{blob:i.f,name:i.f.name}]:i.blob&&!i.err?[{blob:i.blob,name:i.name}]:[]);
+      };
+      const defaults=(m=latestMode)=>{
+        const val=id=>document.getElementById(id)?.value||'';
+        if(m==='id')return {format:'JPG',kb:'',width:val('iw'),height:val('ih')};
+        if(m==='pdf')return {format:'any',kb:'',width:'',height:''};
+        return {format:val('fmt')||'any',kb:val('cap'),width:'',height:''};
+      };
+      checkerApp=window.PixelEasyCheck.mount(checkerMount,{en:latestEn,getFiles:files,getDefaults:defaults,isBusy:()=>typeof busy!=='undefined'&&busy});
+      checkerApp.sync(latestMode,latestEn);
+    }
+    if(window.PixelEasyCheck){mount();return;}
+    checkerLoading=true;
+    const script=document.createElement('script');script.src='/checker.js';
+    script.onload=mount;script.onerror=()=>{checkerLoading=false;checkerMount.textContent=latestEn?'Could not load checker. Close and reopen to retry.':'검사기를 불러오지 못했습니다. 닫았다 열어 다시 시도하세요.';script.remove();};
+    document.head.append(script);
+  }
+
+  window.PixelEasyContent = {
+    route(mode,en){return get(primary[mode],en).url;},
+    currentRoute(mode,en){return get(keyFor(mode),en).url;},
+    sync(mode,en){
+      ensureChecker(mode,en);
+      const key=keyFor(mode),page=get(key,en);
+      set(document.querySelector('h1 span'),page.h1);
+      set(document.querySelector('h1 b'),page.accent);
+      set(document.querySelector('main>p'),page.desc);
+      document.title=page.title;
+      const guideMap={"index":{"slug":"guide-formats","ko":"이미지 형식 선택: JPG·PNG·WebP 실험 비교","en":"Choosing JPG, PNG or WebP"},"compress-100kb":{"slug":"guide-size-limits","ko":"100KB·500KB·1MB 압축: 크기와 화질 선택법","en":"Compressing to 100 KB, 500 KB or 1 MB"},"compress-500kb":{"slug":"guide-size-limits","ko":"100KB·500KB·1MB 압축: 크기와 화질 선택법","en":"Compressing to 100 KB, 500 KB or 1 MB"},"crop-image":{"slug":"guide-aspect-ratio","ko":"사진 비율 자르기와 픽셀 조절의 차이","en":"Aspect ratio cropping versus resizing"},"id-photo":{"slug":"guide-submission-checklist","ko":"사진 업로드 실패: 형식·픽셀·용량 검사","en":"Troubleshoot rejected photo uploads"},"photo-to-pdf":{"slug":"guide-pdf-order","ko":"여러 서류 사진을 PDF로 묶을 때 확인할 것","en":"Combine document photos into an ordered PDF"},"webp-to-jpg":{"slug":"guide-transparency","ko":"투명 PNG·WebP를 JPG로 바꾸면 생기는 변화","en":"What happens to transparency when converting to JPG"},"jpg-to-png":{"slug":"guide-formats","ko":"이미지 형식 선택: JPG·PNG·WebP 실험 비교","en":"Choosing JPG, PNG or WebP"}};
+      document.querySelectorAll('footer [data-pe-route]').forEach(a=>{a.href='/'+a.dataset.peRoute+(en?'-en':'');});
+      const guide=document.querySelector('#context-guide a'), target=guideMap[key];
+      if(guide&&target){guide.href='/'+target.slug+(en?'-en':'');guide.textContent=en?target.en:target.ko;}
+      const stamp=key+':'+en;
+      if(stamp===last)return;
+      last=stamp;
+      document.querySelector('#tool-guide').innerHTML=page.guide;
+      document.querySelector('#tool-faq').innerHTML=page.faq;
+      // Keep the original canonical URL for SEO. The hash identifies a temporary work mode.
+      const note=document.querySelector('#work-mode-note') || document.createElement('p');
+      note.id='work-mode-note';
+      note.hidden=mode===landingMode;
+      note.textContent=en?'Your selected files stay in this tab. A temporary tool mode is shown; reloading clears the queue.':'선택한 파일을 유지한 채 작업 모드를 전환했어요. 새로고침하면 작업 목록은 사라집니다.';
+      document.querySelector('#tool-guide').append(note);
+      const link=document.querySelector('.language-link');
+      if(link){link.href=get(key,!en).url;link.hreflang=en?'ko':'en';link.textContent=en?'한국어 페이지':'English version';}
+      document.querySelectorAll('.tool-link').forEach(a=>{
+        const match=Object.entries(pages).find(([,variants])=>variants.some(x=>x.url===a.getAttribute('href')));
+        if(!match)return;
+        const [k]=match,target=get(k,en);
+        a.href=target.url;
+        a.textContent=target.title.replace(/\s*\| PixelEasy$/,'');
+        if(k===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      });
+    }
+  };
+})();
+
+</script>
 <script>
 function zip(data) {
   let blocks = [],
